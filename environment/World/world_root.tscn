@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cd8dkmopqnpmk"]
+
+[node name="WorldRoot" type="Node2D" unique_id=196515793]
+
+[node name="PlayerRoot" type="Node2D" parent="." unique_id=1348684138]
+
+[node name="ParticlesRoot" type="Node2D" parent="." unique_id=1301380622]
