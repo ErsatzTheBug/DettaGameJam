@@ -11,12 +11,18 @@ position = Vector2(-1, 0)
 
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1889299178]
 
-[node name="EntityRoot" type="Node2D" parent="World" unique_id=73363318]
+[node name="PlayerRoot" type="Node2D" parent="World" unique_id=73363318]
 
-[node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=822645496]
+[node name="Camera2D" type="Camera2D" parent="World/PlayerRoot" unique_id=822645496]
 zoom = Vector2(2.515, 2.515)
 
+[node name="FriendlyControlledSpace" type="Node2D" parent="World/PlayerRoot" unique_id=359613190]
+
+[node name="HostileRoot" type="Node2D" parent="World" unique_id=301746781]
+
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=1740414983]
+
+[node name="NeutralRoot" type="Node2D" parent="World" unique_id=1221576838]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2078287783]
 process_mode = 1
