@@ -4,4 +4,12 @@
 
 [node name="PlayerRoot" type="Node2D" parent="." unique_id=1348684138]
 
+[node name="Camera2D" type="Camera2D" parent="PlayerRoot" unique_id=2094774040]
+
 [node name="ParticlesRoot" type="Node2D" parent="." unique_id=1301380622]
+
+[node name="UIRoot" type="Control" parent="." unique_id=989476550]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
