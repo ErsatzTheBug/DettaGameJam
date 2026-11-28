@@ -19,18 +19,10 @@ public partial class PlayerController : Node2D
 
 	public override void _Input(InputEvent @event) {
 		String action = GetEventAction(@event);
-		GD.Print(action);
+		//GD.Print(action);
 		switch (action)
 		{
-			case "UseAbility" : HandleAbility();
-				break;
-			case "SwapAbility1" : activeAbility = 1;
-				break;
-			case "SwapAbility2" : activeAbility = 2;
-				break;
-			case "SwapAbility3" : activeAbility = 3;
-				break;
-			case "SwapAbility4" : activeAbility = 4;
+			case "UseAbility": HandleAbility();
 				break;
 			case "ScrollIn" : playerCamera.Zoom = new Vector2(playerCamera.Zoom.X * (scrollSpeed), playerCamera.Zoom.Y * (scrollSpeed));
 				GD.Print("Scrolledin, new zoom ist"+playerCamera.Zoom);
@@ -41,6 +33,59 @@ public partial class PlayerController : Node2D
 			default: 
 			break;
 		}
+	}
+
+	public void _onAbilityButton1Toggled(bool toggledOn)
+	{
+		if (toggledOn)
+		{
+			GD.Print("Button1 toggled on");
+			activeAbility = 1;
+		}
+		else
+		{
+			GD.Print("Button1 Toggled off");
+		}
+		GD.Print(activeAbility);
+	}
+	public void _onAbilityButton2Toggled(bool toggledOn)
+	{
+		if (toggledOn)
+		{
+			GD.Print("Button2 toggled on");
+			activeAbility = 2;
+		}
+		else
+		{
+			GD.Print("Button2 Toggled off");
+		}
+		GD.Print(activeAbility);
+	}
+	public void _onAbilityButton3Toggled(bool toggledOn)
+	{
+		if (toggledOn)
+		{
+			GD.Print("Button3 toggled on");
+			activeAbility = 3;
+		}
+		else
+		{
+			GD.Print("Button3 Toggled off");
+		}
+		GD.Print(activeAbility);
+	}
+	public void _onAbilityButton4Toggled(bool toggledOn)
+	{
+		if (toggledOn)
+		{
+			GD.Print("Button4 toggled on");
+			activeAbility = 4;
+		}
+		else
+		{
+			GD.Print("Button4 Toggled off");
+		}
+		GD.Print(activeAbility);
 	}
 
     public string GetEventAction(InputEvent @event)
@@ -58,17 +103,20 @@ public partial class PlayerController : Node2D
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
 	{
-
 		HandleMovement(delta);
-		
 	}
 
 
 
     private void HandleAbility()
     {
-		Vector2 mousePosition = GetGlobalMousePosition();
-        
+		Vector2 clickposition = new Vector2(0,0);
+        clickposition = playerCamera.Position + GetGlobalMousePosition();
+		clickposition.X = Mathf.Round(clickposition.X / 64);
+		clickposition.Y = Mathf.Round(clickposition.Y / 64);
+		GD.Print("ClickPosition: " + clickposition);
+		
+
     }
 
 

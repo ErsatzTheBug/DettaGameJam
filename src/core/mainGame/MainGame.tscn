@@ -5,7 +5,12 @@
 [ext_resource type="Script" uid="uid://x5ancafhsef6" path="res://src/core/mainGame/World.cs" id="1_vcumq"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
 [ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="2_vcumq"]
-[ext_resource type="Texture2D" uid="uid://i78x36cpvrc6" path="res://assets/art/UI/icons/Card_concept.png" id="6_xtbn8"]
+[ext_resource type="ButtonGroup" uid="uid://be72q03gqe21p" path="res://src/gameplay/player/Abilities/AbilityButtonGroup.tres" id="6_807ul"]
+[ext_resource type="Texture2D" uid="uid://c7jxn3eb4v18c" path="res://assets/art/UI/icons/Abilities.png" id="7_uwnvd"]
+[ext_resource type="Script" uid="uid://dhkkstmoqkpei" path="res://src/gameplay/interactables/Abilities/AbilityButton1.cs" id="8_72oxv"]
+[ext_resource type="Script" uid="uid://cqlxt8v1uxukb" path="res://src/gameplay/interactables/Abilities/AbilityButton2.cs" id="9_n0a57"]
+[ext_resource type="Script" uid="uid://c3kldmkuyeeg1" path="res://src/gameplay/interactables/Abilities/AbilityButton3.cs" id="10_t7qok"]
+[ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_vbffi"]
 action = &"SwapAbility1"
@@ -13,8 +18,9 @@ action = &"SwapAbility1"
 [sub_resource type="Shortcut" id="Shortcut_j4tfx"]
 events = [SubResource("InputEventAction_vbffi")]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_5b26o"]
-allow_unpress = true
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwgff"]
+atlas = ExtResource("7_uwnvd")
+region = Rect2(0, 0, 64, 96)
 
 [sub_resource type="InputEventAction" id="InputEventAction_4xhur"]
 action = &"SwapAbility2"
@@ -22,8 +28,9 @@ action = &"SwapAbility2"
 [sub_resource type="Shortcut" id="Shortcut_oigee"]
 events = [SubResource("InputEventAction_4xhur")]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_bnadi"]
-allow_unpress = true
+[sub_resource type="AtlasTexture" id="AtlasTexture_psqft"]
+atlas = ExtResource("7_uwnvd")
+region = Rect2(64, 0, 63.89469, 96)
 
 [sub_resource type="InputEventAction" id="InputEventAction_0cqxh"]
 action = &"SwapAbility3"
@@ -31,13 +38,19 @@ action = &"SwapAbility3"
 [sub_resource type="Shortcut" id="Shortcut_mbrad"]
 events = [SubResource("InputEventAction_0cqxh")]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_jfawk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgrbb"]
+atlas = ExtResource("7_uwnvd")
+region = Rect2(128, 0, 64, 96)
 
 [sub_resource type="InputEventAction" id="InputEventAction_4p2nm"]
 action = &"SwapAbility4"
 
 [sub_resource type="Shortcut" id="Shortcut_qi5wa"]
 events = [SubResource("InputEventAction_4p2nm")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1bud"]
+atlas = ExtResource("7_uwnvd")
+region = Rect2(192, 0, 64, 96)
 
 [node name="MainGame" type="Node" unique_id=639368157]
 process_mode = 3
@@ -89,8 +102,11 @@ layer = 10
 
 [node name="HudRoot" type="Control" parent="HudLayer" unique_id=298541670]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="HudLayer/HudRoot" unique_id=1627938994]
 layout_mode = 1
@@ -106,41 +122,44 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="ButtonContainer" type="HBoxContainer" parent="HudLayer/HudRoot/CenterContainer" unique_id=1128349762]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="AbilityButton1" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1582437062]
 layout_mode = 2
+offset_transform_enabled = true
+toggle_mode = true
+button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_j4tfx")
-texture_normal = ExtResource("6_xtbn8")
-texture_pressed = ExtResource("6_xtbn8")
-texture_hover = ExtResource("6_xtbn8")
+texture_normal = SubResource("AtlasTexture_lwgff")
+script = ExtResource("8_72oxv")
 
 [node name="AbilityButton2" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1619950661]
 layout_mode = 2
+offset_transform_enabled = true
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5b26o")
+button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_oigee")
-texture_normal = ExtResource("6_xtbn8")
-texture_pressed = ExtResource("6_xtbn8")
-texture_hover = ExtResource("6_xtbn8")
+texture_normal = SubResource("AtlasTexture_psqft")
+script = ExtResource("9_n0a57")
 
 [node name="AbilityButton3" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=222594511]
 layout_mode = 2
+offset_transform_enabled = true
 toggle_mode = true
-button_group = SubResource("ButtonGroup_bnadi")
+button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_mbrad")
-texture_normal = ExtResource("6_xtbn8")
-texture_pressed = ExtResource("6_xtbn8")
-texture_hover = ExtResource("6_xtbn8")
+texture_normal = SubResource("AtlasTexture_vgrbb")
+script = ExtResource("10_t7qok")
 
 [node name="AbilityButton4" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1475827650]
 layout_mode = 2
+offset_transform_enabled = true
 toggle_mode = true
-button_group = SubResource("ButtonGroup_jfawk")
+button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_qi5wa")
-texture_normal = ExtResource("6_xtbn8")
-texture_pressed = ExtResource("6_xtbn8")
-texture_hover = ExtResource("6_xtbn8")
+texture_normal = SubResource("AtlasTexture_p1bud")
+script = ExtResource("11_j4tfx")
 
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
@@ -174,3 +193,12 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton1Toggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" method="_onToggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton2" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton2Toggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton2" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton2" method="_onToggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton3Toggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onToggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton4Toggled"]
+[connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onToggled"]
