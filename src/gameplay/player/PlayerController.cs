@@ -9,12 +9,14 @@ public partial class PlayerController : Node2D
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
 	[Export] float scrollSpeed = 1.05f;
+	[Export] World world;
 	int activeAbility;
 
 	
 
 	public override void _Ready()
 	{
+		
 	}
 
 	public override void _Input(InputEvent @event) {
@@ -110,15 +112,19 @@ public partial class PlayerController : Node2D
 
     private void HandleAbility()
     {
-		Vector2 clickposition = new Vector2(0,0);
-        clickposition = playerCamera.Position + GetGlobalMousePosition();
-		clickposition.X = Mathf.Round(clickposition.X / 64);
-		clickposition.Y = Mathf.Round(clickposition.Y / 64);
-		GD.Print("ClickPosition: " + clickposition);
-		
+       Vector2 mouseIndex = getMouseIndex();
+	   world.
 
     }
 
+    private Vector2 getMouseIndex()
+    {
+        Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
+        clickposition.X = Mathf.Round(clickposition.X / 64);
+        clickposition.Y = Mathf.Round(clickposition.Y / 64);
+        GD.Print("ClickPosition: " + clickposition);
+		return clickposition;
+    }
 
     private void HandleMovement(double delta)
     {
