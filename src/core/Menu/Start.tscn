@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bf3b1mg555vlv"]
+
+[ext_resource type="Script" uid="uid://c0vgv618apo3q" path="res://src/core/Menu/start.gd" id="1_gdcny"]
+[ext_resource type="Texture2D" uid="uid://bw0h17ii0bevq" path="res://src/core/Menu/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png" id="2_e1kjr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rchv"]
+
+[node name="Start" type="Node2D" unique_id=115870189]
+script = ExtResource("1_gdcny")
+
+[node name="Screenshot20261128At104621MonarchButterflyTemplateWithCircularPlaceholderPremiumPsd" type="Sprite2D" parent="." unique_id=155249024]
+position = Vector2(580.75, 327.25)
+scale = Vector2(1.844992, 1.3159509)
+texture = ExtResource("2_e1kjr")
+
+[node name="Label" type="Label" parent="." unique_id=274949504]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 236.0
+offset_top = 22.0
+offset_right = 929.00006
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 79
+text = "Wave of Luck"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="." unique_id=1635953161]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 362.5
+offset_top = 215.0
+offset_right = 811.24994
+offset_bottom = 278.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+text = "Start Game"
+
+[node name="Close" type="Button" parent="." unique_id=1862936865]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 362.5
+offset_top = 426.0
+offset_right = 811.25
+offset_bottom = 489.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+text = "Close
+"
+
+[node name="Options" type="Button" parent="." unique_id=125434904]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 364.5
+offset_top = 325.0
+offset_right = 807.25
+offset_bottom = 393.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+text = "Options"
+
+[node name="Options2" type="Panel" parent="." unique_id=1494579056]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 582.5
+offset_top = 312.0
+offset_right = 582.5
+offset_bottom = 312.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Op_Label" type="Label" parent="Options2" unique_id=1675052645]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.5
+offset_top = -282.0
+offset_right = 99.5
+offset_bottom = -210.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 52
+text = "Options"
+
+[node name="back" type="Button" parent="Options2" unique_id=1857735261]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 259.0
+offset_right = -361.61707
+offset_bottom = 322.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9888846, 1)
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+text = "Back"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Options2/back" to="." method="_on_back_pressed"]
