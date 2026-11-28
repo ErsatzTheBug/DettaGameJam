@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://h2sauo6ttp1f"]
+
+[ext_resource type="Script" uid="uid://jsy3ym8n1xve" path="res://src/gameplay/player/Abilities/Ability.cs" id="1_l8sy2"]
+
+[resource]
+script = ExtResource("1_l8sy2")
+metadata/_custom_type_script = "uid://jsy3ym8n1xve"
