@@ -7,8 +7,12 @@
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
 [ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="2_vcumq"]
 [ext_resource type="ButtonGroup" uid="uid://be72q03gqe21p" path="res://src/gameplay/player/Abilities/AbilityButtonGroup.tres" id="6_807ul"]
+[ext_resource type="Resource" uid="uid://dbbdimw7olcih" path="res://src/gameplay/player/Abilities/Sparkle.tres" id="6_uswoi"]
 [ext_resource type="Texture2D" uid="uid://c7jxn3eb4v18c" path="res://assets/art/UI/icons/Abilities.png" id="7_uwnvd"]
+[ext_resource type="Resource" uid="uid://h2sauo6ttp1f" path="res://src/gameplay/player/Abilities/Command.tres" id="7_vbffi"]
 [ext_resource type="Script" uid="uid://dhkkstmoqkpei" path="res://src/gameplay/interactables/Abilities/AbilityButton1.cs" id="8_72oxv"]
+[ext_resource type="Resource" uid="uid://blewvqehguu2w" path="res://src/gameplay/player/Abilities/shield.tres" id="8_oigee"]
+[ext_resource type="Resource" uid="uid://b6io3486w7y4i" path="res://src/gameplay/player/Abilities/Spawn.tres" id="9_4xhur"]
 [ext_resource type="Script" uid="uid://cqlxt8v1uxukb" path="res://src/gameplay/interactables/Abilities/AbilityButton2.cs" id="9_n0a57"]
 [ext_resource type="Script" uid="uid://c3kldmkuyeeg1" path="res://src/gameplay/interactables/Abilities/AbilityButton3.cs" id="10_t7qok"]
 [ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
@@ -83,6 +87,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Player Controller" parent="World/EntityRoot/PlayerRoot" unique_id=765215871 instance=ExtResource("1_aps5p")]
+abilities = Array[Object]([ExtResource("6_uswoi"), ExtResource("7_vbffi"), ExtResource("8_oigee"), ExtResource("9_4xhur")])
 
 [node name="FriendlyControlledSpace" type="Node2D" parent="World/EntityRoot/PlayerRoot" unique_id=359613190]
 
@@ -204,3 +209,5 @@ offset_bottom = 40.0
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onToggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton4Toggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onToggled"]
+
+[editable path="World/EntityRoot/PlayerRoot/Player Controller"]
