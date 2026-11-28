@@ -1,16 +1,15 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
 
 public class DistanceField
 {
 	readonly LogicGrid grid;
-	public readonly int[] distance;
+    public readonly int[] distance;
 	readonly int[] queue;
-	static readonly (int x,int y)[] dirs = { (-1,0), (-1,0), (0,1), (0, -1) };
+	static readonly (int x,int y)[] dirs = { (1,0), (-1,0), (0,1), (0, -1) };
 
-	public DistanceField(LogicGrid grid)
+    public DistanceField(LogicGrid grid)
 	{
 		this.grid = grid;
 		distance = new int[grid.width * grid.height];
