@@ -6,7 +6,6 @@ public enum Faction { Neutral, Player, Enemy}
 
 public partial class LogicGrid : Node2D
 {
-	[Export] public Sprite2D spit;
 	[Export] public int width, height, cellSize;
 	public bool[] wallPosition;
 	public int[] unitPosition;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public partial class World : Node2D
 {
-	[Export] public static LogicGrid grid;
+	[Export] public LogicGrid grid;
 	
 	List<Unit> units = new();
 
@@ -15,9 +15,9 @@ public partial class World : Node2D
 	public override void _Ready()
 	{
 
-		textures[Faction.Neutral] = MakeTexture(new Color(0.6f, 0.6f, 0.6f));
-		textures[Faction.Player]  = MakeTexture(new Color(0.2f, 0.5f, 1.0f));
-		textures[Faction.Enemy]   = MakeTexture(new Color(1.0f, 0.3f, 0.3f));
+		textures[Faction.Neutral] = MakeTexture(new Color(0.6f, 0.6f, 0.6f), grid.cellSize);
+		textures[Faction.Player]  = MakeTexture(new Color(0.2f, 0.5f, 1.0f), grid.cellSize);
+		textures[Faction.Enemy]   = MakeTexture(new Color(1.0f, 0.3f, 0.3f), grid.cellSize);
 
 		for(int i = 0; i < 1500;i++)
 		{
@@ -35,10 +35,10 @@ public partial class World : Node2D
 	}
 
 	//temp. create placeholder image
-	static Texture2D MakeTexture(Color color)
+	 static Texture2D MakeTexture(Color color, int cellSize)
 	{
-		var img = Image.CreateEmpty(grid.cellSize,grid.cellSize ,false, Image.Format.Rgba8);
-		img.FillRect(new Rect2I(2, 2, grid.cellSize - 4, grid.cellSize - 4), color);
+		var img = Image.CreateEmpty(cellSize,cellSize ,false, Image.Format.Rgba8);
+		img.FillRect(new Rect2I(2, 2, cellSize - 4, cellSize- 4), color);
 		return ImageTexture.CreateFromImage(img);
 	}
 
