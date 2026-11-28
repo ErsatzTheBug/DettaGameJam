@@ -100,10 +100,10 @@ public partial class PlayerController : Node2D
 			}
 		}
 		return "you breathed wrong";
-    }
+	}
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
 	{
 		HandleMovement(delta);
 	}
@@ -126,10 +126,10 @@ public partial class PlayerController : Node2D
 		return clickposition;
     }
 
-    private void HandleMovement(double delta)
-    {
+	private void HandleMovement(double delta)
+	{
 
-        Vector2 position = Position;
+		Vector2 position = Position;
 
 		// Get the input direction and handle the movement/deceleration.
 		Vector2 direction = Input.GetVector("inputLeft", "inputRight", "inputUp", "inputDown");
@@ -141,6 +141,6 @@ public partial class PlayerController : Node2D
 
 		Position = position;
 
-    }
+	}
 
 }
