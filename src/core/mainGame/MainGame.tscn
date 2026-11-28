@@ -14,23 +14,31 @@ process_mode = 1
 position = Vector2(-1, 0)
 
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1889299178]
+unique_name_in_owner = true
 
 [node name="LevelGrid" parent="World/LevelRoot" unique_id=1012611687 instance=ExtResource("1_tgs4h")]
 
-[node name="PlayerRoot" type="Node2D" parent="World" unique_id=73363318]
+[node name="EntityRoot" type="Node2D" parent="World" unique_id=486884338]
+unique_name_in_owner = true
 
-[node name="Player Controller" parent="World/PlayerRoot" unique_id=765215871 instance=ExtResource("1_aps5p")]
+[node name="PlayerRoot" type="Node2D" parent="World/EntityRoot" unique_id=73363318]
+unique_name_in_owner = true
 
-[node name="FriendlyControlledSpace" type="Node2D" parent="World/PlayerRoot" unique_id=359613190]
+[node name="Player Controller" parent="World/EntityRoot/PlayerRoot" unique_id=765215871 instance=ExtResource("1_aps5p")]
 
-[node name="HostileRoot" type="Node2D" parent="World" unique_id=301746781]
+[node name="FriendlyControlledSpace" type="Node2D" parent="World/EntityRoot/PlayerRoot" unique_id=359613190]
 
-[node name="HostileController" type="Node2D" parent="World/HostileRoot" unique_id=2070954593]
+[node name="HostileRoot" type="Node2D" parent="World/EntityRoot" unique_id=301746781]
+unique_name_in_owner = true
+
+[node name="HostileController" type="Node2D" parent="World/EntityRoot/HostileRoot" unique_id=2070954593]
 script = ExtResource("2_tgs4h")
 
-[node name="EffectRoot" type="Node2D" parent="World" unique_id=1740414983]
+[node name="NeutralRoot" type="Node2D" parent="World/EntityRoot" unique_id=1221576838]
+unique_name_in_owner = true
 
-[node name="NeutralRoot" type="Node2D" parent="World" unique_id=1221576838]
+[node name="EffectRoot" type="Node2D" parent="World" unique_id=1740414983]
+unique_name_in_owner = true
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2078287783]
 process_mode = 1
