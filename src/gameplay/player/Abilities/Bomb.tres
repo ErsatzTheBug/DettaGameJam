@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_v5ymr")
+name = "Bomb"
+delay = 1.0
+cooldown = 10.0
+areaOfEffect = 5.0
 metadata/_custom_type_script = "uid://jsy3ym8n1xve"
