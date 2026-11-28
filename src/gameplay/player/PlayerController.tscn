@@ -6,4 +6,3 @@
 script = ExtResource("1_dtjy8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
-zoom = Vector2(2.515, 2.515)
