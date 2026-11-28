@@ -3,8 +3,12 @@ using System;
 
 public partial class Unit : Node
 {
-		public int Cell;
+		public int id;
+		public int cell;
 		public Faction faction;
 		public bool Alive = true;
 		public Sprite2D Sprite;
+		public float Charge;
+		public int ActiveFromTick;
+		
 }
