@@ -8,7 +8,7 @@ public partial class PlayerController : Node2D
 	[Export] Camera2D playerCamera;
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
-	[Export] float scrollSpeed = 1.0f;
+	[Export] float scrollSpeed = 1.05f;
 	int activeAbility;
 
 	
@@ -22,6 +22,8 @@ public partial class PlayerController : Node2D
 		GD.Print(action);
 		switch (action)
 		{
+			case "UseAbility" : HandleAbility();
+				break;
 			case "SwapAbility1" : activeAbility = 1;
 				break;
 			case "SwapAbility2" : activeAbility = 2;
@@ -58,21 +60,12 @@ public partial class PlayerController : Node2D
 	{
 
 		HandleMovement(delta);
-		HandleInput();
 		
 	}
 
-    private void HandleInput()
-    {
-        if (Input.IsActionJustPressed("UseAbility"))
-		{
-			handleAbility();
-		}
-		
-    }
 
 
-    private void handleAbility()
+    private void HandleAbility()
     {
 		Vector2 mousePosition = GetGlobalMousePosition();
         
