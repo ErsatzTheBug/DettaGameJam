@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://kle0ilwp8fxq"]
 
+[ext_resource type="PackedScene" uid="uid://dyh3wklkm7sfn" path="res://src/gameplay/player/PlayerController.tscn" id="1_aps5p"]
+[ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
+
 [node name="MainGame" type="Node" unique_id=639368157]
 process_mode = 3
 
@@ -13,12 +16,14 @@ position = Vector2(-1, 0)
 
 [node name="PlayerRoot" type="Node2D" parent="World" unique_id=73363318]
 
-[node name="Camera2D" type="Camera2D" parent="World/PlayerRoot" unique_id=822645496]
-zoom = Vector2(2.515, 2.515)
+[node name="Player Controller" parent="World/PlayerRoot" unique_id=765215871 instance=ExtResource("1_aps5p")]
 
 [node name="FriendlyControlledSpace" type="Node2D" parent="World/PlayerRoot" unique_id=359613190]
 
 [node name="HostileRoot" type="Node2D" parent="World" unique_id=301746781]
+
+[node name="HostileController" type="Node2D" parent="World/HostileRoot" unique_id=2070954593]
+script = ExtResource("2_tgs4h")
 
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=1740414983]
 

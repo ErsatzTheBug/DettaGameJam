@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dyh3wklkm7sfn"]
+
+[node name="Player Controller" type="Node2D" unique_id=765215871]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
+zoom = Vector2(2.515, 2.515)
