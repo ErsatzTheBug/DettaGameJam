@@ -9,7 +9,19 @@ public partial class World : Node2D
 	List<Unit> units = new();
 
 	Dictionary<Faction, Texture2D> textures = new();
-	Camera2D camera;
+
+	//new
+	static readonly (int x, int y)[] directions = { (1, 0), (-1,0), (0,1), (0, -1)};
+	const double tickLength = 0.125; // 8 ticks per sec
+	double tickTimer;
+	int tick;
+	bool neutralDirty = true; //recalc neutral field
+
+	DistanceField neutralField, playerField, enemyField;
+	List<int> sources = new();
+	List<int> order = new();
+	Random rng = new();
+	//end
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -26,6 +38,14 @@ public partial class World : Node2D
 		SpawnUnit(Faction.Player);
 		SpawnUnit(Faction.Enemy);
 
+		neutralField = new DistanceField(grid);
+		playerField = new DistanceField(grid);
+		enemyField = new DistanceField(grid);
+
+		for(int i = 0; i < units.Count; i++)
+		{
+			order.Add(i);
+		}
 		/*camera = new Camera2D
 		{
 			Position = new Vector2(gridWidth * cellSize/2f, gridHeiht * cellSize /2f),
@@ -63,15 +83,195 @@ public partial class World : Node2D
 
 		var unit = new Unit
 		{
-			Cell = cell, faction = faction, Sprite = sprite
+			id = units.Count, cell = cell, faction = faction, Sprite = sprite
 		};
 		units.Add(unit);
 		grid.unitPosition[cell] = units.Count - 1;
 
 	}
-	// camera control placeholder the previous frame.
+
+		static float SpeedOf(Faction f)
+	{
+		if(f == Faction.Enemy)
+		{
+			return 1f;
+		}
+		else
+		{
+			return 0.8f;
+		}
+	}
+	
 	public override void _Process(double delta)
 	{
+		tickTimer += delta;
+		while(tickTimer >= tickLength)
+		{
+			tickTimer -= tickLength;
+			Tick();
+		}
 
+		//smooth sprite movement
+		float step = (float)(grid.cellSize / tickLength * 1.2 * delta);
+		foreach(var unit in units)
+		{
+			if(!unit.Alive) continue;
+			var target = new Vector2((unit.cell % grid.width) * grid.cellSize, (unit.cell / grid.width) * grid.cellSize);
+			unit.Sprite.Position = unit.Sprite.Position.MoveToward(target, step);
+		}
+	}	
+
+	void Tick()
+	{
+		tick++;
+
+		if(neutralDirty)
+		{
+			RebuildField(neutralField, Faction.Neutral);
+			neutralDirty = false;
+		}
+		RebuildField(playerField, Faction.Player);
+		RebuildField(enemyField, Faction.Enemy);
+
+		for(int i = order.Count - 1; i > 0;i--)
+		{
+			int j = rng.Next(i+1);
+			(order[i], order[j]) = (order[j], order[i]);
+
+		}
+
+		foreach(int i in order)
+		{
+			var unit = units[i];
+			if(!unit.Alive || unit.faction == Faction.Neutral || tick < unit.ActiveFromTick)
+			{
+				continue;
+			}
+
+			unit.Charge += SpeedOf(unit.faction);
+			if(unit.Charge < 1f) continue;
+			unit.Charge -= 1f;
+
+			Act(unit);
+		}
+	}
+
+	void RebuildField(DistanceField field, Faction faction)
+	{
+		sources.Clear();
+		foreach(var unit in units)
+		{
+			if (unit.Alive && unit.faction == faction) sources.Add(unit.cell);
+		}
+		field.Compute(sources);
+	}
+
+	//choose what action to perform
+	void Act(Unit unit)
+	{
+		int x = unit.cell % grid.width, y = unit.cell /grid.width;
+		int neutralTarget = -1;
+
+		//check the (neighbor)hood
+		foreach(var direction in directions)
+		{
+			int nx = x + direction.x, ny = y + direction.y;
+			if(!grid.InBounds(nx,ny)) continue;
+
+			int id = grid.unitPosition[grid.convertIndex(nx,ny)];
+			if (id == -1) continue;
+
+			var other = units[id];
+			if(other.faction == Faction.Neutral)
+			{
+				neutralTarget = id;
+			} 
+			else if (other.faction != unit.faction)
+			{
+				Kill(unit);
+				Kill(other);
+				return;
+			}
+		}
+
+		//infect
+		if(neutralTarget != -1)
+		{
+			Infect(units[neutralTarget], unit.faction);
+			return;
+		}
+
+		//move
+		
+		DistanceField field;
+		if(neutralField.distance[unit.cell] != int.MaxValue)
+		{
+			field = neutralField;
+		}
+		else
+		{
+			if(unit.faction == Faction.Player)
+			{
+				field = enemyField;
+			}
+			else
+			{
+				field = playerField;
+			}
+		}
+		MoveDownhill(unit, field);
+	}
+
+	void MoveDownhill(Unit unit, DistanceField field)
+	{
+		int x = unit.cell % grid.width, y = unit.cell / grid.width;
+		int best = -1;
+		int bestVal = field.distance[unit.cell];
+		int ties = 0;
+
+		foreach (var direction in directions)
+		{
+			int nx = x + direction.x, ny = y + direction.y;
+			if(!grid.InBounds(nx,ny)) continue;
+
+			int n = grid.convertIndex(nx,ny);
+			if(grid.wallPosition[n] || grid.unitPosition[n] != -1) continue;
+			
+			int v = field.distance[n];
+			if (v < bestVal)
+			{
+				bestVal = v; 
+				best = n; 
+				ties = 1;
+			}
+			else if(v == bestVal && best != -1)
+			{
+				ties++;
+				if(rng.Next(ties) == 0) best = n;
+			}
+		}
+		if(best != -1) MoveUnit(unit,best);
+	}
+
+	void Kill(Unit unit)
+	{
+	unit.Alive = false;
+	grid.unitPosition[unit.cell] = -1;
+	unit.Sprite.QueueFree();
+	}
+
+	void Infect(Unit target, Faction faction)
+	{
+	target.faction = faction;
+	target.Sprite.Texture = textures[faction];
+	target.ActiveFromTick = tick + 1;
+	neutralDirty = true;                             
+	}
+
+	void MoveUnit(Unit unit, int newCell)
+	{
+	grid.unitPosition[unit.cell] = -1;
+	grid.unitPosition[newCell] = unit.id;
+	unit.cell = newCell;
 	}
 }

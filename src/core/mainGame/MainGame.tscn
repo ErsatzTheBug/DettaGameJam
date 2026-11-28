@@ -3,11 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dyh3wklkm7sfn" path="res://src/gameplay/player/PlayerController.tscn" id="1_aps5p"]
 [ext_resource type="PackedScene" uid="uid://gn2k4sjh8mng" path="res://src/levels/LevelGrid.tscn" id="1_tgs4h"]
 [ext_resource type="Script" uid="uid://x5ancafhsef6" path="res://src/core/mainGame/World.cs" id="1_vcumq"]
+[ext_resource type="Script" uid="uid://0bwt5y3ymotq" path="res://src/core/mainGame/MainGame.cs" id="1_xtbn8"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
 [ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="2_vcumq"]
 
 [node name="MainGame" type="Node" unique_id=639368157]
 process_mode = 3
+script = ExtResource("1_xtbn8")
 
 [node name="Systems" type="Node" parent="." unique_id=1958236851]
 
