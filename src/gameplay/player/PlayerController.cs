@@ -43,9 +43,9 @@ public partial class PlayerController : Node2D
 		}
 	}
 
-    public string GetEventAction(InputEvent @event)
-    {
-        foreach (String action in InputMap.GetActions())
+	public string GetEventAction(InputEvent @event)
+	{
+		foreach (String action in InputMap.GetActions())
 		{
 			if (@event.IsActionPressed(action))
 			{
@@ -53,10 +53,10 @@ public partial class PlayerController : Node2D
 			}
 		}
 		return "you breathed wrong";
-    }
+	}
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
 	{
 
 		HandleMovement(delta);
@@ -65,17 +65,17 @@ public partial class PlayerController : Node2D
 
 
 
-    private void HandleAbility()
-    {
+	private void HandleAbility()
+	{
 		Vector2 mousePosition = GetGlobalMousePosition();
-        
-    }
+		
+	}
 
 
-    private void HandleMovement(double delta)
-    {
+	private void HandleMovement(double delta)
+	{
 
-        Vector2 position = Position;
+		Vector2 position = Position;
 
 		// Get the input direction and handle the movement/deceleration.
 		Vector2 direction = Input.GetVector("inputLeft", "inputRight", "inputUp", "inputDown");
@@ -87,6 +87,6 @@ public partial class PlayerController : Node2D
 
 		Position = position;
 
-    }
+	}
 
 }
