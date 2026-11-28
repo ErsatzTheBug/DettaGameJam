@@ -113,7 +113,7 @@ public partial class PlayerController : Node2D
     private void HandleAbility()
     {
        Vector2 mouseIndex = getMouseIndex();
-	   world.
+	   //world.
 
     }
 
