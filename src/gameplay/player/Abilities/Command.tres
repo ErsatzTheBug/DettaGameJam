@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_l8sy2")
+name = "Command"
+cooldown = 3.0
+abilityType = 3
 metadata/_custom_type_script = "uid://jsy3ym8n1xve"

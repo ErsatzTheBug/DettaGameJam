@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Ability" format=3 uid="uid://dbbdimw7olcih"]
 
-[ext_resource type="Script" uid="uid://jsy3ym8n1xve" path="res://src/gameplay/player/Abilities/Ability.cs" id="1_v5ymr"]
+[ext_resource type="Script" uid="uid://jsy3ym8n1xve" path="res://src/gameplay/player/Abilities/Ability.cs" id="1_u3tdb"]
 
 [resource]
-script = ExtResource("1_v5ymr")
-name = "Bomb"
+script = ExtResource("1_u3tdb")
+name = "Sparkle"
 delay = 1.0
 cooldown = 10.0
 areaOfEffect = 5.0

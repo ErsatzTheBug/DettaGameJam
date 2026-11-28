@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_6xusv")
+name = "Spawn"
+delay = 1.0
+cooldown = 20.0
+areaOfEffect = 10.0
+abilityType = 2
 metadata/_custom_type_script = "uid://jsy3ym8n1xve"
