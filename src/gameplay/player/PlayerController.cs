@@ -8,10 +8,10 @@ public partial class PlayerController : Node2D
 	[Export] Camera2D playerCamera;
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
-	[Export] float scrollSpeed;
+	[Export] float scrollSpeed = 1.0f;
 	int activeAbility;
 
-
+	
 
 	public override void _Ready()
 	{
@@ -19,6 +19,7 @@ public partial class PlayerController : Node2D
 
 	public override void _Input(InputEvent @event) {
 		String action = GetEventAction(@event);
+		GD.Print(action);
 		switch (action)
 		{
 			case "SwapAbility1" : activeAbility = 1;
@@ -29,27 +30,27 @@ public partial class PlayerController : Node2D
 				break;
 			case "SwapAbility4" : activeAbility = 4;
 				break;
-			case "ScrollIn" : playerCamera.Zoom += new Vector2(scrollSpeed,scrollSpeed);
+			case "ScrollIn" : playerCamera.Zoom = new Vector2(playerCamera.Zoom.X * (scrollSpeed), playerCamera.Zoom.Y * (scrollSpeed));
 				GD.Print("Scrolledin, new zoom ist"+playerCamera.Zoom);
 				break;
-			case "ScrollOut" : playerCamera.Zoom -= new Vector2(scrollSpeed,scrollSpeed);
+			case "ScrollOut" : playerCamera.Zoom = new Vector2(playerCamera.Zoom.X / (scrollSpeed), playerCamera.Zoom.Y / (scrollSpeed));
 				GD.Print("Scrolledout, new zoom ist"+playerCamera.Zoom);
 				break;
-			default: GD.Print(@event.AsText());
+			default: 
 			break;
 		}
 	}
 
     public string GetEventAction(InputEvent @event)
     {
-        foreach (var action in InputMap.GetActions())
+        foreach (String action in InputMap.GetActions())
 		{
 			if (@event.IsActionPressed(action))
 			{
 				return action;
 			}
 		}
-		return null;
+		return "you breathed wrong";
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.

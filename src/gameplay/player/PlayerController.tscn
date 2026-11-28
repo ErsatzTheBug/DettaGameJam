@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://66e5k2i4d2gv" path="res://src/gameplay/player/PlayerController.cs" id="1_dtjy8"]
 
-[node name="Player Controller" type="Node2D" unique_id=1613218396]
+[node name="Player Controller" type="Node2D" unique_id=1613218396 node_paths=PackedStringArray("playerCamera")]
 script = ExtResource("1_dtjy8")
+playerCamera = NodePath("Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
