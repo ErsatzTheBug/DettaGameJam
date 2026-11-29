@@ -3,6 +3,7 @@ using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 public partial class PlayerController : Node2D
 {
@@ -11,6 +12,7 @@ public partial class PlayerController : Node2D
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
 	[Export] Timer[] cooldownTimers;
+	[Export] Timer[] particleTimers;
 	[Export] float scrollSpeed = 1.05f;
 	[Export] World world;
 	int activeAbility;
@@ -30,39 +32,61 @@ public partial class PlayerController : Node2D
 	public delegate void SpawnDisableEventHandler();
 	[Signal]
 	public delegate void SpawnEnableEventHandler();
+	[Signal]
+	public delegate void SparkleParticleToggleEventHandler();
 
-	
+
 
 	public override void _Ready()
 	{
-		
+		for (int i = 0; i < cooldownTimers.Length; i++)
+		{
+			cooldownTimers[i].Start(abilities[i].delay);
+			switch (abilities[activeAbility].abilityType)
+			{
+				case Ability.AbilityType.HURT:
+					EmitSignal(SignalName.SparkleDisable);
+					break;
+				case Ability.AbilityType.SHIELD:
+					EmitSignal(SignalName.ShieldDisable);
+					break;
+				case Ability.AbilityType.SPAWN:
+					EmitSignal(SignalName.SpawnDisable);
+					break;
+				case Ability.AbilityType.ORDER:
+					EmitSignal(SignalName.CommandDisable);
+					break;
+			}
+		}
 	}
 
-	public override void _Input(InputEvent @event) {
+	public override void _Input(InputEvent @event)
+	{
 		String action = GetEventAction(@event);
 		//GD.Print(action);
 		switch (action)
 		{
-			case "UseAbility": HandleAbility();
+			case "UseAbility":
+				HandleAbility();
 				break;
-			case "ScrollIn" : 
-				if (playerCamera.Zoom.X<=2)
+			case "ScrollIn":
+				if (playerCamera.Zoom.X <= 2)
 				{
 					playerCamera.Zoom = new Vector2(playerCamera.Zoom.X * (scrollSpeed), playerCamera.Zoom.Y * (scrollSpeed));
 					speed /= scrollSpeed;
-					GD.Print("Scrolledin, new zoom ist"+playerCamera.Zoom);
+					GD.Print("Scrolledin, new zoom ist" + playerCamera.Zoom);
 				}
 				break;
-			case "ScrollOut" : 
-				if (playerCamera.Zoom.X>=0.1)
+			case "ScrollOut":
+				if (playerCamera.Zoom.X >= 0.1)
 				{
 					playerCamera.Zoom = new Vector2(playerCamera.Zoom.X / (scrollSpeed), playerCamera.Zoom.Y / (scrollSpeed));
 					speed *= scrollSpeed;
-					GD.Print("Scrolledout, new zoom ist"+playerCamera.Zoom);
+					GD.Print("Scrolledout, new zoom ist" + playerCamera.Zoom);
 				}
 				break;
-			default: 
-			break;
+			default:
+				break;
 		}
 	}
 
@@ -142,9 +166,9 @@ public partial class PlayerController : Node2D
 	private void HandleAbility()
 	{
 		//Check if ability is OffCooldown
-		if (cooldownTimers[activeAbility].TimeLeft!=0)
+		if (cooldownTimers[activeAbility].TimeLeft != 0)
 		{
-			GD.Print("Cooldown Remaining: "+cooldownTimers[activeAbility].TimeLeft);
+			GD.Print("Cooldown Remaining: " + cooldownTimers[activeAbility].TimeLeft);
 			return;
 		}
 
@@ -154,30 +178,32 @@ public partial class PlayerController : Node2D
 
 		//Get Target Cells
 		Vector2 mouseIndex = GetMouseIndex();
-		int minY = Mathf.Clamp((int) mouseIndex.Y - (int) abilities[activeAbility].areaOfEffect,0,99);
-		int maxY = Mathf.Clamp((int) mouseIndex.Y + (int) abilities[activeAbility].areaOfEffect,0,99);
-		int minX = Mathf.Clamp((int) mouseIndex.X - (int) abilities[activeAbility].areaOfEffect,0,99);
-		int maxX = Mathf.Clamp((int) mouseIndex.X + (int) abilities[activeAbility].areaOfEffect,0,99);
+		int minY = Mathf.Clamp((int)mouseIndex.Y - (int)abilities[activeAbility].areaOfEffect, 0, 99);
+		int maxY = Mathf.Clamp((int)mouseIndex.Y + (int)abilities[activeAbility].areaOfEffect, 0, 99);
+		int minX = Mathf.Clamp((int)mouseIndex.X - (int)abilities[activeAbility].areaOfEffect, 0, 99);
+		int maxX = Mathf.Clamp((int)mouseIndex.X + (int)abilities[activeAbility].areaOfEffect, 0, 99);
 
-		
+
 		for (int j = minY; j < maxY; j++)
 		{
 			for (int i = minX; i < maxX; i++)
 			{
-				int index = world.grid.convertIndex(i,j);
+				int index = world.grid.convertIndex(i, j);
 				switch (abilities[activeAbility].abilityType)
 				{
 					case Ability.AbilityType.HURT:
 						HandleHurt(index);
-						GD.Print("killed unit at X: "+ i + "Y: "+ j);
+						GD.Print("killed unit at X: " + i + "Y: " + j);
 						EmitSignal(SignalName.SparkleDisable);
+						EmitSignal(SignalName.SparkleParticleToggle);
+						particleTimers[0].Start(1);
 						break;
 					case Ability.AbilityType.SHIELD:
 						HandleShield(index);
 						EmitSignal(SignalName.ShieldDisable);
 						break;
 					case Ability.AbilityType.SPAWN:
-						HandleSpawn(i,j);
+						HandleSpawn(i, j);
 						EmitSignal(SignalName.SpawnDisable);
 						break;
 					case Ability.AbilityType.ORDER:
@@ -204,7 +230,7 @@ public partial class PlayerController : Node2D
 
 	private void HandleSpawn(int x, int y)
 	{
-		world.SpawnUnitAtPos(x,y);
+		world.SpawnUnitAtPos(x, y);
 	}
 
 
@@ -252,7 +278,7 @@ public partial class PlayerController : Node2D
 		EmitSignal(SignalName.ShieldEnable);
 	}
 
-	
+
 	private void _onCooldownSpawn()
 	{
 		EmitSignal(SignalName.SpawnEnable);
@@ -265,7 +291,7 @@ public partial class PlayerController : Node2D
 
 		// Get the input direction and handle the movement/deceleration.
 		Vector2 direction = Input.GetVector("inputLeft", "inputRight", "inputUp", "inputDown");
-		
+
 		if (direction != Vector2.Zero)
 		{
 			position += direction * (float)(speed * delta);

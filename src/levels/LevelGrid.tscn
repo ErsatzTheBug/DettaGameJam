@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://gn2k4sjh8mng"]
+[gd_scene format=3 uid="uid://gn2k4sjh8mng"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lwgff"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -42,5 +42,4 @@ terrain_set_0/terrain_0/color = Color(0.18470532, 0.3697768, 0.70677716, 1)
 sources/0 = SubResource("TileSetAtlasSource_psqft")
 
 [node name="LevelGrid" type="TileMapLayer" unique_id=1012611687]
-tile_map_data = PackedByteArray("AACj/1cAAAAAAAAAAACk/1cAAAAAAAAAAACl/1cAAAAAAAAAAACm/1cAAAAAAAAAAACn/1cAAAAAAAAAAACo/1cAAAAAAAAAAACp/1cAAAAAAAAAAACq/1cAAAAAAAAAAACr/1cAAAAAAAAAAACs/1cAAAAAAAAAAACt/1cAAAAAAAAAAACu/1cAAAAAAAAAAACv/1cAAAAAAAAAAACw/1cAAAAAAAAAAACx/1cAAAAAAAAAAACy/1cAAAAAAAAAAACz/1cAAAAAAAAAAAC0/1cAAAAAAAAAAAC1/1cAAAAAAAAAAAC2/1cAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_jhi82")
