@@ -202,10 +202,10 @@ public partial class PlayerController : Node2D
 
         //Get Target Cells
         Vector2 mouseIndex = GetMouseIndex();
-        int minY = Mathf.Clamp((int)mouseIndex.Y - (int)abilities[activeAbility].areaOfEffect, 0, 99);
-        int maxY = Mathf.Clamp((int)mouseIndex.Y + (int)abilities[activeAbility].areaOfEffect, 0, 99);
-        int minX = Mathf.Clamp((int)mouseIndex.X - (int)abilities[activeAbility].areaOfEffect, 0, 99);
-        int maxX = Mathf.Clamp((int)mouseIndex.X + (int)abilities[activeAbility].areaOfEffect, 0, 99);
+        int minY = Mathf.Clamp((int)mouseIndex.Y - (int)abilities[activeAbility].areaOfEffect, 0, world.grid.height);
+        int maxY = Mathf.Clamp((int)mouseIndex.Y + (int)abilities[activeAbility].areaOfEffect, 0, world.grid.height);
+        int minX = Mathf.Clamp((int)mouseIndex.X - (int)abilities[activeAbility].areaOfEffect, 0, world.grid.width);
+        int maxX = Mathf.Clamp((int)mouseIndex.X + (int)abilities[activeAbility].areaOfEffect, 0, world.grid.width);
 
 
         for (int j = minY; j < maxY; j++)
@@ -220,7 +220,7 @@ public partial class PlayerController : Node2D
                         GD.Print("killed unit at X: " + i + "Y: " + j);
                         EmitSignal(SignalName.SparkleDisable);
                         //EmitSignal(SignalName.SparkleParticleToggle, true, new Vector2(i,j), new Vector2(maxY-minY,maxX-minX));
-                        particleTimers[0].Start(1);
+                        //particleTimers[activeAbility].Start(1);
                         break;
                     case Ability.AbilityType.SHIELD:
                         HandleShield(index);

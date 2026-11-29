@@ -124,8 +124,8 @@ unique_name_in_owner = true
 
 [node name="LogicGrid" type="Node2D" parent="World/LevelRoot" unique_id=174797114]
 script = ExtResource("2_vcumq")
-width = 300
-height = 300
+width = 100
+height = 100
 cellSize = 64
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=486884338]
@@ -294,7 +294,6 @@ offset_bottom = 40.0
 [connection signal="ShieldEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onButton3Enabled"]
 [connection signal="SparkleDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" method="_onButton1Disabled"]
 [connection signal="SparkleEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" method="_onButton1Enabled"]
-[connection signal="SparkleParticleToggle" from="World/EntityRoot/PlayerRoot/Player Controller" to="World/EffectRoot/GPUParticles2D" method="_on_emmision_trigger"]
 [connection signal="SpawnDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onButton4Disabled"]
 [connection signal="SpawnEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onButton4Enabled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton1Toggled"]
