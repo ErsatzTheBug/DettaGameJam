@@ -45,11 +45,11 @@ public partial class PlayerController : Node2D
 
     public override void _Ready()
     {
-        /*
+        
 		for (int i = 0; i < cooldownTimers.Length; i++)
 		{
 			cooldownTimers[i].Start(abilities[i].delay);
-			switch (abilities[activeAbility].abilityType)
+			switch (abilities[i].abilityType)
 			{
 				case Ability.AbilityType.HURT:
 					EmitSignal(SignalName.SparkleDisable);
@@ -65,7 +65,7 @@ public partial class PlayerController : Node2D
 					break;
 			}
 		}
-		*/
+		
     }
 
     public override void _Input(InputEvent @event)
@@ -220,7 +220,7 @@ public partial class PlayerController : Node2D
                         GD.Print("killed unit at X: " + i + "Y: " + j);
                         EmitSignal(SignalName.SparkleDisable);
                         //EmitSignal(SignalName.SparkleParticleToggle, true, new Vector2(i,j), new Vector2(maxY-minY,maxX-minX));
-                        //particleTimers[activeAbility].Start(1);
+                        particleTimers[activeAbility].Start(1);
                         break;
                     case Ability.AbilityType.SHIELD:
                         HandleShield(index);
