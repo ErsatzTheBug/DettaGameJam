@@ -9,7 +9,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-    pass
+	pass
 
 func _on_emmision_trigger(active: bool, area_position: Vector2 = Vector2.ZERO, area_size: Vector2 = Vector2(100, 100)) -> void:
 	if not active:
@@ -28,4 +28,3 @@ func _on_emmision_trigger(active: bool, area_position: Vector2 = Vector2.ZERO, a
 
 		emitting = true
 		blim.play()
-		
