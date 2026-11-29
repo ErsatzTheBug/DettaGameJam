@@ -316,6 +316,9 @@ layer = 20
 =======
 follow_viewport_enabled = true
 script = ExtResource("23_4p2nm")
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 [node name="PawseRoot" type="Control" parent="PawseLayer" unique_id=130663713]
