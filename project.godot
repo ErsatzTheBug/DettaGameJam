@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DettaGameJam"
-run/main_scene="uid://kle0ilwp8fxq"
+run/main_scene="uid://bf3b1mg555vlv"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

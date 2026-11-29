@@ -338,6 +338,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/terrains_peering_bit/top_right_corner = 1
 
 [resource]
+tile_size = Vector2i(64, 64)
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.7387652, 0.61585593, 0.094428755, 1)
