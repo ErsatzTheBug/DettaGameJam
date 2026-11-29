@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bas0542nruuji"]
 
 [ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="1_emr8l"]
-[ext_resource type="Script" uid="uid://dq85epdwaro20" path="res://src/core/mainGame/MapPainter.cs" id="2_tpavt"]
 
 [sub_resource type="TileSet" id="TileSet_bnadi"]
 
@@ -10,10 +9,7 @@ script = ExtResource("1_emr8l")
 width = 100
 height = 100
 cellSize = 64
-mapPainter = NodePath("MapPainter")
+mapPainter = NodePath("")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1619150136]
 tile_set = SubResource("TileSet_bnadi")
-
-[node name="MapPainter" type="Node2D" parent="." unique_id=1446419955]
-script = ExtResource("2_tpavt")
