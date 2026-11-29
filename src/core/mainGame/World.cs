@@ -19,7 +19,7 @@ public partial class World : Node2D
 	[Export] public DistanceField enemyField;
 	
 	
-	List<Unit> units = new();
+	public List<Unit> units = new();
 
 	Dictionary<Faction, Texture2D> textures = new();
 
@@ -269,7 +269,7 @@ public partial class World : Node2D
 		if(best != -1) MoveUnit(unit,best);
 	}
 
-	void Kill(Unit unit)
+	public void Kill(Unit unit)
 	{
 	unit.Alive = false;
 	grid.unitPosition[unit.cell] = -1;
