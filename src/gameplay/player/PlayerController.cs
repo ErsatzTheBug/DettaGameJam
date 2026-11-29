@@ -33,12 +33,19 @@ public partial class PlayerController : Node2D
 	[Signal]
 	public delegate void SpawnEnableEventHandler();
 	[Signal]
-	public delegate void SparkleParticleToggleEventHandler();
+	public delegate void SparkleParticleToggleEventHandler(bool active, Vector2 position, Vector2 area);
+	[Signal]
+	public delegate void CommandParticleToggleEventHandler(bool active, Vector2 position, Vector2 area);
+	[Signal]
+	public delegate void ShieldParticleToggleEventHandler(bool active, Vector2 position, Vector2 area);
+	[Signal]
+	public delegate void SpawnParticleToggleEventHandler(bool active, Vector2 position, Vector2 area);
 
 
 
 	public override void _Ready()
 	{
+		/*
 		for (int i = 0; i < cooldownTimers.Length; i++)
 		{
 			cooldownTimers[i].Start(abilities[i].delay);
@@ -58,6 +65,7 @@ public partial class PlayerController : Node2D
 					break;
 			}
 		}
+		*/
 	}
 
 	public override void _Input(InputEvent @event)
@@ -142,6 +150,22 @@ public partial class PlayerController : Node2D
 		}
 		GD.Print(activeAbility);
 	}
+	public void _OnPSparkleTimeOut()
+	{
+		EmitSignal(SignalName.SparkleParticleToggle, false, new Vector2(0,0), new Vector2(0,0));
+	}
+	public void _OnPCommandTimeOut()
+	{
+		EmitSignal(SignalName.CommandParticleToggle, false, new Vector2(0,0), new Vector2(0,0));
+	}
+	public void _OnPShieldTimeOut()
+	{
+		EmitSignal(SignalName.ShieldParticleToggle, false, new Vector2(0,0), new Vector2(0,0));
+	}
+	public void _OnPSpawnTimeOut()
+	{
+		EmitSignal(SignalName.SpawnParticleToggle, false, new Vector2(0,0), new Vector2(0,0));
+	}
 
 	public string GetEventAction(InputEvent @event)
 	{
@@ -195,7 +219,7 @@ public partial class PlayerController : Node2D
 						HandleHurt(index);
 						GD.Print("killed unit at X: " + i + "Y: " + j);
 						EmitSignal(SignalName.SparkleDisable);
-						EmitSignal(SignalName.SparkleParticleToggle);
+						//EmitSignal(SignalName.SparkleParticleToggle, true, new Vector2(i,j), new Vector2(maxY-minY,maxX-minX));
 						particleTimers[0].Start(1);
 						break;
 					case Ability.AbilityType.SHIELD:

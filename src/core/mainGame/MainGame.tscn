@@ -156,6 +156,7 @@ unique_name_in_owner = true
 material = SubResource("CanvasItemMaterial_0cqxh")
 position = Vector2(766.8041, 111.29631)
 scale = Vector2(7.260574, 4.139751)
+emitting = false
 amount = 10
 texture = ExtResource("6_vbffi")
 explosiveness = 0.16
@@ -293,6 +294,7 @@ offset_bottom = 40.0
 [connection signal="ShieldEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onButton3Enabled"]
 [connection signal="SparkleDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" method="_onButton1Disabled"]
 [connection signal="SparkleEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" method="_onButton1Enabled"]
+[connection signal="SparkleParticleToggle" from="World/EntityRoot/PlayerRoot/Player Controller" to="World/EffectRoot/GPUParticles2D" method="_on_emmision_trigger"]
 [connection signal="SpawnDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onButton4Disabled"]
 [connection signal="SpawnEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onButton4Enabled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton1" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton1Toggled"]
