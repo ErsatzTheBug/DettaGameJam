@@ -10,8 +10,6 @@ public partial class World : Node2D
     [Export] public Texture2D neutralTexture;
     [Export] public Texture2D playerTexture;
     [Export] public Texture2D enemyTexture;
-    [Export] public Texture2D playerShieldTexture;
-    [Export] public Texture2D enemyShieldTexture;
 
     [Export] public float playerSpeed = 0.8f;
     [Export] public float enemySpeed = 1f;
@@ -24,6 +22,7 @@ public partial class World : Node2D
     [Export] public DistanceField neutralField;
     [Export] public DistanceField playerField;
     [Export] public DistanceField enemyField;
+    [Export] public Label endLabel;
     [Signal] public delegate void EndscreenEventHandler();
 
     //win/lose condition
@@ -54,11 +53,14 @@ public partial class World : Node2D
     {
 
         textures[Faction.Neutral] = MakeTexture(new Color(0.6f, 0.6f, 0.6f), grid.cellSize);
-        textures[Faction.Player] = MakeTexture(new Color(0.2f, 0.5f, 1.0f), grid.cellSize);
+        //textures[Faction.Player] = MakeTexture(new Color(0.2f, 0.5f, 1.0f), grid.cellSize);
         textures[Faction.Enemy] = MakeTexture(new Color(1.0f, 0.3f, 0.3f), grid.cellSize);
-        textures[Faction.PlayerShield] = MakeTexture(new Color(0.2f, 0.5f, 0.5f), grid.cellSize);
+        //textures[Faction.PlayerShield] = MakeTexture(new Color(0.2f, 0.5f, 0.5f), grid.cellSize);
         textures[Faction.EnemyShield] = MakeTexture(new Color(1.0f, 0.3f, 0.7f), grid.cellSize);
-
+        textures[Faction.Player] = Cut(playerTexture,0);
+        textures[Faction.PlayerShield] = Cut(playerTexture,1);
+        textures[Faction.Enemy] = Cut(enemyTexture,0);
+        textures[Faction.EnemyShield] = Cut(enemyTexture,1);
         int neutralAmount = (int)((grid.width * grid.height) * (neutralPercent / 100f));
         for (int i = 0; i < neutralAmount; i++)
         {
@@ -148,6 +150,7 @@ public partial class World : Node2D
         order.Add(unit.id);
         grid.unitPosition[index] = unit.id; 
 
+        neutralDirty = true;
         addUnitCount(unit.faction,1);
     }
 
@@ -405,10 +408,25 @@ public partial class World : Node2D
 
     void CheckEnd()
     {
-        if(playerCount == 0) EmitSignal(SignalName.Endscreen); 
-        else if(enemyCount == 0) EmitSignal(SignalName.Endscreen); ;
-          
+        if(playerCount == 0)
+        {
+            endLabel.Visible = true;
+            gameOver = true;
+        } 
+        else if(enemyCount == 0)
+        {
+          //EmitSignal(SignalName.Endscreen); 
+          endLabel.Visible = true;
+          gameOver = true;
+        } 
+    
     }
+
+    Texture2D Cut(Texture2D sheet, int index) => new AtlasTexture
+    {
+        Atlas = sheet,
+        Region = new Rect2(index * grid.cellSize, 0, grid.cellSize, grid.cellSize)
+    };
 
 
 
