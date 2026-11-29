@@ -1,6 +1,11 @@
 using Godot;
 using System;
 
+
+//last minute AI slop, not used
+
+
+
 // Zeichnet den Hintergrund: Gras als Boden, darüber Sand (Spieler) und Violett (Gegner).
 // Autotiling per "Dual Grid": Die Overlay-Tiles sitzen um eine halbe Zelle versetzt auf den
 // Zellecken. Jedes Overlay-Tile schaut auf die 4 Zellen um seine Ecke und wählt daraus das

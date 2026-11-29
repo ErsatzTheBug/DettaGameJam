@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bas0542nruuji" path="res://src/core/mainGame/LogicGrid.tscn" id="2_72oxv"]
 [ext_resource type="Texture2D" uid="uid://dih3tkrsatgf0" path="res://assets/art/gameplay/friendly/Butterfly_unit.png" id="2_bnadi"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
+[ext_resource type="Texture2D" uid="uid://dieexysow6ie5" path="res://assets/art/gameplay/friendly/Neutral_gelb_.png" id="2_ubpg0"]
 [ext_resource type="Texture2D" uid="uid://n4o36y811bee" path="res://assets/art/gameplay/enemies/EvilUnitAtlas.png" id="3_v3y10"]
 [ext_resource type="Script" uid="uid://cwckgracjpw8o" path="res://src/core/mainGame/DistanceField.cs" id="5_807ul"]
 [ext_resource type="Script" uid="uid://ccojdv3hxktqw" path="res://src/core/mainGame/dont_hate_me_ian_audio.gd" id="6_4p2nm"]
@@ -141,6 +142,7 @@ process_mode = 1
 position = Vector2(-1, 0)
 script = ExtResource("1_vcumq")
 grid = NodePath("LevelRoot/LogicGrid")
+neutralTexture = ExtResource("2_ubpg0")
 playerTexture = ExtResource("2_bnadi")
 enemyTexture = ExtResource("3_v3y10")
 neutralPercent = 20
@@ -331,7 +333,12 @@ script = ExtResource("18_4xhur")
 [node name="Label" type="Label" parent="HudLayer/Sprite2D" unique_id=968740518]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Gewoonnrnnrn woooooooo"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("21_bnadi")
+text = "The Wave of LUCK WON!!
+"
 
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
