@@ -7,13 +7,10 @@
 [ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="2_vcumq"]
 [ext_resource type="Script" uid="uid://cwckgracjpw8o" path="res://src/core/mainGame/DistanceField.cs" id="5_807ul"]
 [ext_resource type="ButtonGroup" uid="uid://be72q03gqe21p" path="res://src/gameplay/player/Abilities/AbilityButtonGroup.tres" id="6_807ul"]
-[ext_resource type="Resource" uid="uid://dbbdimw7olcih" path="res://src/gameplay/player/Abilities/Sparkle.tres" id="6_uswoi"]
 [ext_resource type="Texture2D" uid="uid://c7jxn3eb4v18c" path="res://assets/art/UI/icons/Abilities.png" id="7_uwnvd"]
-[ext_resource type="Resource" uid="uid://h2sauo6ttp1f" path="res://src/gameplay/player/Abilities/Command.tres" id="7_vbffi"]
 [ext_resource type="Script" uid="uid://dhkkstmoqkpei" path="res://src/gameplay/interactables/Abilities/AbilityButton1.cs" id="8_72oxv"]
-[ext_resource type="Resource" uid="uid://blewvqehguu2w" path="res://src/gameplay/player/Abilities/shield.tres" id="8_oigee"]
-[ext_resource type="Resource" uid="uid://b6io3486w7y4i" path="res://src/gameplay/player/Abilities/Spawn.tres" id="9_4xhur"]
 [ext_resource type="Script" uid="uid://cqlxt8v1uxukb" path="res://src/gameplay/interactables/Abilities/AbilityButton2.cs" id="9_n0a57"]
+[ext_resource type="Texture2D" uid="uid://d00lq54pn5qaq" path="res://assets/art/UI/icons/AbilitiesCooldown.png" id="9_t7qok"]
 [ext_resource type="Script" uid="uid://c3kldmkuyeeg1" path="res://src/gameplay/interactables/Abilities/AbilityButton3.cs" id="10_t7qok"]
 [ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
 
@@ -27,6 +24,10 @@ events = [SubResource("InputEventAction_vbffi")]
 atlas = ExtResource("7_uwnvd")
 region = Rect2(0, 0, 64, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i08vf"]
+atlas = ExtResource("9_t7qok")
+region = Rect2(0, 0, 64, 96)
+
 [sub_resource type="InputEventAction" id="InputEventAction_4xhur"]
 action = &"SwapAbility2"
 
@@ -36,6 +37,10 @@ events = [SubResource("InputEventAction_4xhur")]
 [sub_resource type="AtlasTexture" id="AtlasTexture_psqft"]
 atlas = ExtResource("7_uwnvd")
 region = Rect2(64, 0, 63.89469, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojsla"]
+atlas = ExtResource("9_t7qok")
+region = Rect2(64, 0, 64, 96)
 
 [sub_resource type="InputEventAction" id="InputEventAction_0cqxh"]
 action = &"SwapAbility3"
@@ -47,6 +52,10 @@ events = [SubResource("InputEventAction_0cqxh")]
 atlas = ExtResource("7_uwnvd")
 region = Rect2(128, 0, 64, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhi82"]
+atlas = ExtResource("9_t7qok")
+region = Rect2(128, 0, 64, 96)
+
 [sub_resource type="InputEventAction" id="InputEventAction_4p2nm"]
 action = &"SwapAbility4"
 
@@ -55,6 +64,10 @@ events = [SubResource("InputEventAction_4p2nm")]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p1bud"]
 atlas = ExtResource("7_uwnvd")
+region = Rect2(192, 0, 64, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhupv"]
+atlas = ExtResource("9_t7qok")
 region = Rect2(192, 0, 64, 96)
 
 [node name="MainGame" type="Node" unique_id=639368157]
@@ -90,7 +103,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Player Controller" parent="World/EntityRoot/PlayerRoot" unique_id=765215871 node_paths=PackedStringArray("world") instance=ExtResource("1_aps5p")]
-abilities = Array[Object]([ExtResource("6_uswoi"), ExtResource("7_vbffi"), ExtResource("8_oigee"), ExtResource("9_4xhur")])
 world = NodePath("../../..")
 
 [node name="FriendlyControlledSpace" type="Node2D" parent="World/EntityRoot/PlayerRoot" unique_id=359613190]
@@ -157,6 +169,7 @@ toggle_mode = true
 button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_j4tfx")
 texture_normal = SubResource("AtlasTexture_lwgff")
+texture_disabled = SubResource("AtlasTexture_i08vf")
 script = ExtResource("8_72oxv")
 
 [node name="AbilityButton2" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1619950661]
@@ -166,6 +179,7 @@ toggle_mode = true
 button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_oigee")
 texture_normal = SubResource("AtlasTexture_psqft")
+texture_disabled = SubResource("AtlasTexture_ojsla")
 script = ExtResource("9_n0a57")
 
 [node name="AbilityButton3" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=222594511]
@@ -175,6 +189,7 @@ toggle_mode = true
 button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_mbrad")
 texture_normal = SubResource("AtlasTexture_vgrbb")
+texture_disabled = SubResource("AtlasTexture_jhi82")
 script = ExtResource("10_t7qok")
 
 [node name="AbilityButton4" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1475827650]
@@ -184,6 +199,7 @@ toggle_mode = true
 button_group = ExtResource("6_807ul")
 shortcut = SubResource("Shortcut_qi5wa")
 texture_normal = SubResource("AtlasTexture_p1bud")
+texture_disabled = SubResource("AtlasTexture_bhupv")
 script = ExtResource("11_j4tfx")
 
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
@@ -227,5 +243,3 @@ offset_bottom = 40.0
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onToggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton4Toggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onToggled"]
-
-[editable path="World/EntityRoot/PlayerRoot/Player Controller"]

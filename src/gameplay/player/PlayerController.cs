@@ -9,6 +9,7 @@ public partial class PlayerController : Node2D
 	[Export] Camera2D playerCamera;
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
+	[Export] Timer[] cooldownTimers;
 	[Export] float scrollSpeed = 1.05f;
 	[Export] World world;
 	int activeAbility;
@@ -113,65 +114,83 @@ public partial class PlayerController : Node2D
 
     private void HandleAbility()
     {
-    	Vector2 mouseIndex = GetMouseIndex();
-		switch (abilities[activeAbility].abilityType)
+		//Check if ability is OffCooldown
+		if (cooldownTimers[activeAbility].TimeLeft!=0)
 		{
-			case Ability.AbilityType.HURT : HandleHurt(mouseIndex);
-			break;
-			case Ability.AbilityType.SHIELD : handleShield(mouseIndex);
-			break; 
-			case Ability.AbilityType.SPAWN : HandleSpawn(mouseIndex);
-			break; 
-			case Ability.AbilityType.ORDER : HandleOrder(mouseIndex);
-			break; 
+			GD.Print("Cooldown Remaining: "+cooldownTimers[activeAbility].TimeLeft);
+			return;
 		}
-		
-		
-		
-		
-    }
 
-    private void HandleOrder(Vector2 mouseIndex)
-    {
-        throw new NotImplementedException();
-    }
+		//Disable Ability Button
 
 
-    private void HandleSpawn(Vector2 mouseIndex)
-    {
-        throw new NotImplementedException();
-    }
 
-
-    private void handleShield(Vector2 mouseIndex)
-    {
-        throw new NotImplementedException();
-    }
-
-
-    private void HandleHurt(Vector2 mouseIndex)
-    {
+		//Get Target Cells
+    	Vector2 mouseIndex = GetMouseIndex();
 		int minY = Mathf.Clamp((int) mouseIndex.Y - (int) abilities[activeAbility].areaOfEffect,0,99);
 		int maxY = Mathf.Clamp((int) mouseIndex.Y + (int) abilities[activeAbility].areaOfEffect,0,99);
 		int minX = Mathf.Clamp((int) mouseIndex.X - (int) abilities[activeAbility].areaOfEffect,0,99);
 		int maxX = Mathf.Clamp((int) mouseIndex.X + (int) abilities[activeAbility].areaOfEffect,0,99);
-        for (int j = minY; j < maxY; j++)
+
+		
+		for (int j = minY; j < maxY; j++)
 		{
 			for (int i = minX; i < maxX; i++)
 			{
 				int index = world.grid.convertIndex(i,j);
-				if (world.grid.unitPosition[index]!=-1)
+				switch (abilities[activeAbility].abilityType)
 				{
-					int unitIndex = world.grid.unitPosition[index];
-					world.Kill(world.units[unitIndex]) ;
-					GD.Print("killed cell at X: "+ i + "Y: "+ j);
+					case Ability.AbilityType.HURT:
+						HandleHurt(index);
+						GD.Print("killed unit at X: "+ i + "Y: "+ j);
+						break;
+					case Ability.AbilityType.SHIELD:
+						handleShield(index);
+						break;
+					case Ability.AbilityType.SPAWN:
+						HandleSpawn(index);
+						break;
+					case Ability.AbilityType.ORDER:
+						HandleOrder(index);
+						break;
 				}
 			}
 		}
+
+		//Activate Ability Cooldown
+		cooldownTimers[activeAbility].Start(abilities[activeAbility].cooldown);
+
+	}
+
+	private void HandleOrder(int index)
+    {
+        throw new NotImplementedException();
     }
 
 
-    private Vector2 GetMouseIndex()
+    private void HandleSpawn(int index)
+    {
+        throw new NotImplementedException();
+    }
+
+
+    private void handleShield(int index)
+    {
+        throw new NotImplementedException();
+    }
+
+
+    private void HandleHurt(int index)
+	{
+		if (world.grid.unitPosition[index] != -1)
+		{
+			int unitIndex = world.grid.unitPosition[index];
+			world.Kill(world.units[unitIndex]);
+		}
+	}
+
+
+	private Vector2 GetMouseIndex()
     {
         Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
         clickposition.X = Mathf.Round(clickposition.X / 64);
