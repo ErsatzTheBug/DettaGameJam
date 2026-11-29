@@ -24,6 +24,13 @@ public partial class World : Node2D
     [Export] public DistanceField neutralField;
     [Export] public DistanceField playerField;
     [Export] public DistanceField enemyField;
+    [Signal] public delegate void EndscreenEventHandler();
+
+    //win/lose condition
+    public int playerCount, enemyCount;
+
+    public bool gameOver;
+    float timeLeft;
 
 
     public List<Unit> units = new();
@@ -65,6 +72,9 @@ public partial class World : Node2D
         {
             order.Add(i);
         }
+
+        //win/lose
+        
     }
 
     //temp. create placeholder image
@@ -104,6 +114,7 @@ public partial class World : Node2D
         units.Add(unit);
         grid.unitPosition[cell] = unit.id;
         
+        addUnitCount(unit.faction, 1);
         if(faction != Faction.Neutral)
         {
             grid.mapPainter.PaintTile(cell,faction);
@@ -136,10 +147,15 @@ public partial class World : Node2D
         units.Add(unit);
         order.Add(unit.id);
         grid.unitPosition[index] = unit.id; 
+
+        addUnitCount(unit.faction,1);
     }
 
     public override void _Process(double delta)
     {
+
+
+
         tickTimer += delta;
         while (tickTimer >= tickLength)
         {
@@ -159,6 +175,8 @@ public partial class World : Node2D
 
     void Tick()
     {
+        if(gameOver) return;
+
         tick++;
 
         if (neutralDirty)
@@ -190,6 +208,8 @@ public partial class World : Node2D
 
             Act(unit);
         }
+        CheckEnd();
+        
     }
 
     void RebuildField(DistanceField field, Faction faction)
@@ -293,18 +313,34 @@ public partial class World : Node2D
         }
         if (best != -1) MoveUnit(unit, best);
     }
+    //make sure this is added everywhere where units are created or destroyed
+    //ie kill, infect
+    void addUnitCount(Faction f, int amount)
+    {
+        if(f == Faction.Player) playerCount += amount;
+        else if(f == Faction.PlayerShield) playerCount += amount;
+        else if(f == Faction.Enemy) enemyCount += amount;
+        else if(f == Faction.EnemyShield) enemyCount += amount;
+    }
 
     public void Kill(Unit unit)
     {
+        if(!unit.Alive)
+        {
+            return;
+        }
         if (unit.hasShield)
         {
             unit.hasShield = false;
             unit.Sprite.Texture = textures[unit.faction];
             return;
         }
+
         unit.Alive = false;
         grid.unitPosition[unit.cell] = -1;
         unit.Sprite.QueueFree();
+        addUnitCount(unit.faction, -1);
+
     }
 
     public void _onUnitGainsShield(Unit unit)
@@ -331,6 +367,7 @@ public partial class World : Node2D
         target.Sprite.Texture = textures[faction];
         target.ActiveFromTick = tick + 1;
         neutralDirty = true;
+        addUnitCount(faction,1);
         grid.mapPainter.PaintTile(target.cell, faction);
     }
 
@@ -366,10 +403,16 @@ public partial class World : Node2D
         }
     }
 
+    void CheckEnd()
+    {
+        if(playerCount == 0) EmitSignal(SignalName.Endscreen); 
+        else if(enemyCount == 0) EmitSignal(SignalName.Endscreen); ;
+          
+    }
 
 
 
-    //please lord forgive me for my sin of putting all my code in one file
+
 
 
     

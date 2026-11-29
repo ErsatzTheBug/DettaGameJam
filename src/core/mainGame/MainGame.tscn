@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://d00lq54pn5qaq" path="res://assets/art/UI/icons/AbilitiesCooldown.png" id="9_t7qok"]
 [ext_resource type="Script" uid="uid://c3kldmkuyeeg1" path="res://src/gameplay/interactables/Abilities/AbilityButton3.cs" id="10_t7qok"]
 [ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
+[ext_resource type="Texture2D" uid="uid://ds4wn6e2opl74" path="res://assets/art/start.png" id="17_oigee"]
+[ext_resource type="Script" uid="uid://dwgklj6btxh50" path="res://src/core/mainGame/endscreen.gd" id="18_4xhur"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0cqxh"]
 blend_mode = 1
@@ -248,6 +250,16 @@ texture_normal = SubResource("AtlasTexture_p1bud")
 texture_disabled = SubResource("AtlasTexture_bhupv")
 script = ExtResource("11_j4tfx")
 
+[node name="Sprite2D" type="Sprite2D" parent="HudLayer" unique_id=457464743]
+position = Vector2(963, 536)
+texture = ExtResource("17_oigee")
+script = ExtResource("18_4xhur")
+
+[node name="Label" type="Label" parent="HudLayer/Sprite2D" unique_id=968740518]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Gewoonnrnnrn woooooooo"
+
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
 layer = 20
@@ -278,6 +290,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[connection signal="Endscreen" from="World" to="HudLayer/Sprite2D" method="_on_Win"]
 [connection signal="CommandDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton2" method="_onButton2Disabled"]
 [connection signal="CommandEnable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton2" method="_onButton2Enabled"]
 [connection signal="ShieldDisable" from="World/EntityRoot/PlayerRoot/Player Controller" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onButton3Disabled"]
