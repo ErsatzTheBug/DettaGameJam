@@ -405,7 +405,7 @@ public partial class World : Node2D
 
     void CheckEnd()
     {
-        if(playerCount == 0) EmitSignal(SignalName.Endscreen); 
+        if(playerCount == 0) EmitSignal(SignalName.Endscreen);
         else if(enemyCount == 0) EmitSignal(SignalName.Endscreen); ;
           
     }
