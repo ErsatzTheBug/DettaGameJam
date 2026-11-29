@@ -116,7 +116,6 @@ public partial class World : Node2D
 			Position = new Vector2(x*grid.cellSize, y*grid.cellSize)
 		};
 		AddChild(sprite);
-		GD.Print("");
 		Unit unit = new Unit
 		{
 			id = units.Count,
@@ -243,7 +242,7 @@ public partial class World : Node2D
 		bool chaseEnemy = !neutralReachable || (enemyReachable && distanceEnemy <= distanceNeutral * AggressionOf(unit.faction));
 
 
-		if (chaseEnemy)
+		if (chaseEnemy | unit.isRampaged)
 		{
 			MoveDownhill(unit, enemyTargetField);
 		}
@@ -327,6 +326,11 @@ public partial class World : Node2D
 		{
 			unit.Sprite.Texture = textures[Faction.EnemyShield];
 		}
+	}
+
+	public void RampageUnit(Unit unit)
+	{
+		unit.isRampaged = true;
 	}
 
 	void Infect(Unit target, Faction faction)
