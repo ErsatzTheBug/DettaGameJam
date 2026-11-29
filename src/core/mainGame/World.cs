@@ -101,6 +101,34 @@ public partial class World : Node2D
 
 	}
 
+	public void SpawnUnitAtPos(int x, int y)
+	{
+		
+		int index = grid.convertIndex(x,y);
+		if (grid.unitPosition[index]!=-1)
+		{
+			return;
+		}
+		Sprite2D sprite = new Sprite2D
+		{
+			Texture = textures[Faction.Neutral],
+			Centered = false,
+			Position = new Vector2(x*grid.cellSize, y*grid.cellSize)
+		};
+		AddChild(sprite);
+		GD.Print("");
+		Unit unit = new Unit
+		{
+			id = units.Count,
+			cell = index,
+			faction = Faction.Neutral,
+			Sprite = sprite
+		};
+		units.Add(unit);
+		order.Add(unit.id);
+		grid.unitPosition[index] = unit.id; 
+	}
+
 	public override void _Process(double delta)
 	{
 		tickTimer += delta;

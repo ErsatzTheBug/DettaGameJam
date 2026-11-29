@@ -177,7 +177,7 @@ public partial class PlayerController : Node2D
 						EmitSignal(SignalName.ShieldDisable);
 						break;
 					case Ability.AbilityType.SPAWN:
-						HandleSpawn(index);
+						HandleSpawn(i,j);
 						EmitSignal(SignalName.SpawnDisable);
 						break;
 					case Ability.AbilityType.ORDER:
@@ -198,10 +198,10 @@ public partial class PlayerController : Node2D
 	}
 
 
-	private void HandleSpawn(int index)
-	{
-		throw new NotImplementedException();
-	}
+    private void HandleSpawn(int x, int y)
+    {
+        world.SpawnUnitAtPos(x,y);
+    }
 
 
 	private void HandleShield(int index)
