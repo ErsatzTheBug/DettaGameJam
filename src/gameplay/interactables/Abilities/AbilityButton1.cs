@@ -29,7 +29,7 @@ public partial class AbilityButton1 : TextureButton
 	}
 	public void _onButton1Disabled()
 	{
-		this.Disabled =true;
+		this.Disabled = true;
 	}
 	public void _onButton1Enabled()
 	{

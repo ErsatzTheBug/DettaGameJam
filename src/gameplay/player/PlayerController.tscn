@@ -6,12 +6,13 @@
 [ext_resource type="Resource" uid="uid://blewvqehguu2w" path="res://src/gameplay/player/Abilities/shield.tres" id="4_j1a3j"]
 [ext_resource type="Resource" uid="uid://b6io3486w7y4i" path="res://src/gameplay/player/Abilities/Spawn.tres" id="5_ogeen"]
 
-[node name="Player Controller" type="Node2D" unique_id=1613218396 node_paths=PackedStringArray("playerCamera", "cooldownTimers")]
+[node name="Player Controller" type="Node2D" unique_id=1613218396 node_paths=PackedStringArray("playerCamera", "cooldownTimers", "particleTimers")]
 script = ExtResource("1_dtjy8")
 playerCamera = NodePath("Camera2D")
 speed = 1000.0
 abilities = Array[Object]([ExtResource("2_n2c1k"), ExtResource("3_4446n"), ExtResource("4_j1a3j"), ExtResource("5_ogeen")])
 cooldownTimers = [NodePath("TSparkle"), NodePath("TCommand"), NodePath("TShield"), NodePath("TSpawn")]
+particleTimers = [NodePath("PSparkle"), NodePath("PCommand"), NodePath("PShield"), NodePath("PSpawn")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
 zoom = Vector2(0.155, 0.155)
@@ -28,7 +29,23 @@ one_shot = true
 [node name="TSpawn" type="Timer" parent="." unique_id=423185962]
 one_shot = true
 
+[node name="PSparkle" type="Timer" parent="." unique_id=55107842]
+one_shot = true
+
+[node name="PCommand" type="Timer" parent="." unique_id=1493464867]
+one_shot = true
+
+[node name="PShield" type="Timer" parent="." unique_id=871830412]
+one_shot = true
+
+[node name="PSpawn" type="Timer" parent="." unique_id=1564518601]
+one_shot = true
+
 [connection signal="timeout" from="TSparkle" to="." method="_onCooldownSparkle"]
 [connection signal="timeout" from="TCommand" to="." method="_onCooldownCommand"]
 [connection signal="timeout" from="TShield" to="." method="_onCooldownShield"]
 [connection signal="timeout" from="TSpawn" to="." method="_onCooldownSpawn"]
+[connection signal="timeout" from="PSparkle" to="." method="_OnPSparkleTimeOut"]
+[connection signal="timeout" from="PCommand" to="." method="_OnPCommandTimeOut"]
+[connection signal="timeout" from="PShield" to="." method="_OnPShieldTimeOut"]
+[connection signal="timeout" from="PSpawn" to="." method="_OnPSpawnTimeOut"]

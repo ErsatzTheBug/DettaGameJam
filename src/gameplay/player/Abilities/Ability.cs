@@ -12,6 +12,7 @@ public partial class Ability : Resource
     [Export] public float cooldown = 1;
     [Export] public float areaOfEffect = 1;
     [Export] public AbilityType abilityType;
+    [Export] public int particleTimer = 1;
 
     public enum AbilityType
     {
