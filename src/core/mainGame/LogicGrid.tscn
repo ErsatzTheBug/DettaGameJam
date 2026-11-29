@@ -5,13 +5,14 @@
 
 [node name="LogicGrid" type="Node2D" unique_id=1212588012 node_paths=PackedStringArray("mapPainter")]
 script = ExtResource("1_emr8l")
-width = 300
-height = 300
+width = 100
+height = 100
 cellSize = 64
 mapPainter = NodePath("MapPainter")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1619150136]
 
-[node name="MapPainter" type="Node2D" parent="." unique_id=1446419955 node_paths=PackedStringArray("grid")]
+[node name="MapPainter" type="Node2D" parent="." unique_id=1446419955 node_paths=PackedStringArray("grid", "background")]
 script = ExtResource("2_tpavt")
 grid = NodePath("..")
+background = NodePath("../TileMapLayer")

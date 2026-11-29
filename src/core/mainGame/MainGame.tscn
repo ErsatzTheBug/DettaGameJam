@@ -121,7 +121,6 @@ unique_name_in_owner = true
 
 [node name="LogicGrid" parent="World/LevelRoot" unique_id=1212588012 instance=ExtResource("2_72oxv")]
 
-
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=486884338]
 unique_name_in_owner = true
 
@@ -168,14 +167,17 @@ script = ExtResource("9_mbrad")
 
 [node name="Fields" type="Node2D" parent="World" unique_id=7488964]
 
-[node name="neutralField" type="Node2D" parent="World/Fields" unique_id=464077291]
+[node name="neutralField" type="Node2D" parent="World/Fields" unique_id=464077291 node_paths=PackedStringArray("grid")]
 script = ExtResource("5_807ul")
+grid = NodePath("../../LevelRoot/LogicGrid")
 
-[node name="playerField" type="Node2D" parent="World/Fields" unique_id=1966547822]
+[node name="playerField" type="Node2D" parent="World/Fields" unique_id=1966547822 node_paths=PackedStringArray("grid")]
 script = ExtResource("5_807ul")
+grid = NodePath("../../LevelRoot/LogicGrid")
 
-[node name="enemyField" type="Node2D" parent="World/Fields" unique_id=208182468]
+[node name="enemyField" type="Node2D" parent="World/Fields" unique_id=208182468 node_paths=PackedStringArray("grid")]
 script = ExtResource("5_807ul")
+grid = NodePath("../../LevelRoot/LogicGrid")
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2078287783]
 process_mode = 1
