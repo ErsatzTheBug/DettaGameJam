@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://6gsi7gvr5hgl"]
+
+[ext_resource type="Texture2D" uid="uid://dqre4shbnk3fo" path="res://assets/art/gameplay/MapTiles/Evil_Force_tiles.png" id="1_5ytrv"]
+
+[resource]
+atlas = ExtResource("1_5ytrv")
+region = Rect2(466, 841, 179, 191)

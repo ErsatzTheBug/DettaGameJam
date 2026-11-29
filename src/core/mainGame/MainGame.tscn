@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dyh3wklkm7sfn" path="res://src/gameplay/player/PlayerController.tscn" id="1_aps5p"]
 [ext_resource type="Script" uid="uid://x5ancafhsef6" path="res://src/core/mainGame/World.cs" id="1_vcumq"]
+[ext_resource type="Texture2D" uid="uid://cs68fnu3a7f6m" path="res://assets/art/gameplay/friendly/FriendlyButterFly.tres" id="2_4p2nm"]
 [ext_resource type="PackedScene" uid="uid://bas0542nruuji" path="res://src/core/mainGame/LogicGrid.tscn" id="2_72oxv"]
+[ext_resource type="Texture2D" uid="uid://dih3tkrsatgf0" path="res://assets/art/gameplay/friendly/Butterfly_unit.png" id="2_bnadi"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
 [ext_resource type="Script" uid="uid://cwckgracjpw8o" path="res://src/core/mainGame/DistanceField.cs" id="5_807ul"]
 [ext_resource type="Script" uid="uid://ccojdv3hxktqw" path="res://src/core/mainGame/dont_hate_me_ian_audio.gd" id="6_4p2nm"]
@@ -19,6 +21,8 @@
 [ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
 [ext_resource type="Script" uid="uid://cqqn8mvlc0clk" path="res://src/core/mainGame/hud_root.gd" id="11_qi5wa"]
 [ext_resource type="Texture2D" uid="uid://maj388xwvdvm" path="res://assets/art/UI/Leiste+.png" id="12_4p2nm"]
+[ext_resource type="Texture2D" uid="uid://ds4wn6e2opl74" path="res://assets/art/start.png" id="17_oigee"]
+[ext_resource type="Script" uid="uid://dwgklj6btxh50" path="res://src/core/mainGame/endscreen.gd" id="18_4xhur"]
 [ext_resource type="Texture2D" uid="uid://cj6ab047xkves" path="res://assets/art/UI/Leiste-.png" id="20_jfawk"]
 [ext_resource type="FontFile" uid="uid://bgx2ne1uj0q1n" path="res://assets/art/UI/font/Daydream DEMO.otf" id="21_bnadi"]
 [ext_resource type="Texture2D" uid="uid://b7f8c6m8ru4iv" path="res://assets/art/UI/icons/Butt.png" id="22_5b26o"]
@@ -132,15 +136,17 @@ process_mode = 3
 
 [node name="Systems" type="Node" parent="." unique_id=1958236851]
 
-[node name="World" type="Node2D" parent="." unique_id=1030948414 node_paths=PackedStringArray("grid", "neutralField", "playerField", "enemyField")]
+[node name="World" type="Node2D" parent="." unique_id=1030948414 node_paths=PackedStringArray("grid", "neutralField", "playerField", "enemyField", "endLabel")]
 process_mode = 1
 position = Vector2(-1, 0)
 script = ExtResource("1_vcumq")
 grid = NodePath("LevelRoot/LogicGrid")
+playerTexture = ExtResource("2_4p2nm")
 neutralPercent = 20
 neutralField = NodePath("Fields/neutralField")
 playerField = NodePath("Fields/playerField")
 enemyField = NodePath("Fields/enemyField")
+endLabel = NodePath("../HudLayer/Sprite2D/Label")
 
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1889299178]
 unique_name_in_owner = true
@@ -315,6 +321,16 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_k4va2")
 shortcut = SubResource("Shortcut_r5iys")
 text = "ESC"
 text_direction = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="HudLayer" unique_id=457464743]
+position = Vector2(963, 536)
+texture = ExtResource("17_oigee")
+script = ExtResource("18_4xhur")
+
+[node name="Label" type="Label" parent="HudLayer/Sprite2D" unique_id=968740518]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Gewoonnrnnrn woooooooo"
 
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
