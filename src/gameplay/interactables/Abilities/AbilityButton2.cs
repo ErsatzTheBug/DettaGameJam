@@ -27,4 +27,12 @@ public partial class AbilityButton2 : TextureButton
 		}
 		
 	}
+	public void _onButton2Disabled()
+	{
+		this.Disabled =true;
+	}
+	public void _onButton2Enabled()
+	{
+		this.Disabled = false;
+	}
 }

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 
@@ -13,6 +14,22 @@ public partial class PlayerController : Node2D
 	[Export] float scrollSpeed = 1.05f;
 	[Export] World world;
 	int activeAbility;
+	[Signal]
+	public delegate void SparkleDisableEventHandler();
+	[Signal]
+	public delegate void SparkleEnableEventHandler();
+	[Signal]
+	public delegate void CommandDisableEventHandler();
+	[Signal]
+	public delegate void CommandEnableEventHandler();
+	[Signal]
+	public delegate void ShieldDisableEventHandler();
+	[Signal]
+	public delegate void ShieldEnableEventHandler();
+	[Signal]
+	public delegate void SpawnDisableEventHandler();
+	[Signal]
+	public delegate void SpawnEnableEventHandler();
 
 	
 
@@ -143,15 +160,19 @@ public partial class PlayerController : Node2D
 					case Ability.AbilityType.HURT:
 						HandleHurt(index);
 						GD.Print("killed unit at X: "+ i + "Y: "+ j);
+						EmitSignal(SignalName.SparkleDisable);
 						break;
 					case Ability.AbilityType.SHIELD:
-						handleShield(index);
+						HandleShield(index);
+						EmitSignal(SignalName.ShieldDisable);
 						break;
 					case Ability.AbilityType.SPAWN:
 						HandleSpawn(index);
+						EmitSignal(SignalName.SpawnDisable);
 						break;
 					case Ability.AbilityType.ORDER:
 						HandleOrder(index);
+						EmitSignal(SignalName.CommandDisable);
 						break;
 				}
 			}
@@ -159,7 +180,6 @@ public partial class PlayerController : Node2D
 
 		//Activate Ability Cooldown
 		cooldownTimers[activeAbility].Start(abilities[activeAbility].cooldown);
-
 	}
 
 	private void HandleOrder(int index)
@@ -174,7 +194,7 @@ public partial class PlayerController : Node2D
     }
 
 
-    private void handleShield(int index)
+    private void HandleShield(int index)
     {
         throw new NotImplementedException();
     }
@@ -198,6 +218,27 @@ public partial class PlayerController : Node2D
         GD.Print("ClickPosition: " + clickposition);
 		return clickposition;
     }
+
+	private void _onCooldownSparkle()
+	{
+		EmitSignal(SignalName.SparkleEnable);
+	}
+
+	private void _onCooldownCommand()
+	{
+		EmitSignal(SignalName.CommandEnable);
+	}
+
+	private void _onCooldownShield()
+	{
+		EmitSignal(SignalName.ShieldEnable);
+	}
+
+	
+	private void _onCooldownSpawn()
+	{
+		EmitSignal(SignalName.SpawnEnable);
+	}
 
 	private void HandleMovement(double delta)
 	{

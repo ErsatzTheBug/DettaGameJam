@@ -15,9 +15,18 @@ cooldownTimers = [NodePath("TSparkle"), NodePath("TCommand"), NodePath("TShield"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
 
 [node name="TSparkle" type="Timer" parent="." unique_id=1929420566]
+one_shot = true
 
 [node name="TCommand" type="Timer" parent="." unique_id=1113871791]
+one_shot = true
 
 [node name="TShield" type="Timer" parent="." unique_id=1504667494]
+one_shot = true
 
 [node name="TSpawn" type="Timer" parent="." unique_id=423185962]
+one_shot = true
+
+[connection signal="timeout" from="TSparkle" to="." method="_onCooldownSparkle"]
+[connection signal="timeout" from="TCommand" to="." method="_onCooldownCommand"]
+[connection signal="timeout" from="TShield" to="." method="_onCooldownShield"]
+[connection signal="timeout" from="TSpawn" to="." method="_onCooldownSpawn"]
