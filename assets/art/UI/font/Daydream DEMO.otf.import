@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bgx2ne1uj0q1n"
-path="res://.godot/imported/Daydream DEMO.otf-52c4bc7395b9d4775d61c1778ee90593.fontdata"
+path="res://.godot/imported/Daydream DEMO.otf-132477026fb7042bbdbca413b1b85bbd.fontdata"
 
 [deps]
 
-source_file="res://src/core/Menu/Daydream DEMO.otf"
-dest_files=["res://.godot/imported/Daydream DEMO.otf-52c4bc7395b9d4775d61c1778ee90593.fontdata"]
+source_file="res://assets/art/UI/font/Daydream DEMO.otf"
+dest_files=["res://.godot/imported/Daydream DEMO.otf-132477026fb7042bbdbca413b1b85bbd.fontdata"]
 
 [params]
 
