@@ -28,4 +28,3 @@ func _on_emmision_trigger(active: bool, area_position: Vector2 = Vector2.ZERO, a
 
         emitting = true
         blim.play()
-        
