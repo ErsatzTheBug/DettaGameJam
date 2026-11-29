@@ -1,5 +1,5 @@
 extends GPUParticles2D
-@onready var blim: AudioStreamPlayer2D =	$World/EffectRoot/GPUParticles2D/AudioStreamSparkle
+@onready var blim: AudioStreamPlayer2D = $AudioStreamSparkle
 
 
 # Called when the node enters the scene tree for the first time.

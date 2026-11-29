@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_8ppw6")
 name = "shield"
-delay = 5.0
-cooldown = 10.0
+delay = 3.0
+cooldown = 6.0
 areaOfEffect = 5.0
 abilityType = 1
 metadata/_custom_type_script = "uid://jsy3ym8n1xve"

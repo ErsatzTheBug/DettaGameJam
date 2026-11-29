@@ -219,7 +219,6 @@ public partial class PlayerController : Node2D
                         HandleHurt(index);
                         GD.Print("killed unit at X: " + i + "Y: " + j);
                         EmitSignal(SignalName.SparkleDisable);
-                        //EmitSignal(SignalName.SparkleParticleToggle, true, new Vector2(i,j), new Vector2(maxY-minY,maxX-minX));
                         particleTimers[activeAbility].Start(1);
                         break;
                     case Ability.AbilityType.SHIELD:
@@ -237,6 +236,26 @@ public partial class PlayerController : Node2D
                 }
             }
         }
+
+        switch (abilities[activeAbility].abilityType)
+                {
+                    case Ability.AbilityType.HURT:
+                        EmitSignal(SignalName.SparkleParticleToggle, true, mouseIndex, new Vector2(maxY-minY,maxX-minX));
+                        particleTimers[activeAbility].Start(2);
+                        break;
+                    case Ability.AbilityType.SHIELD:
+                        EmitSignal(SignalName.SparkleParticleToggle, true, mouseIndex, new Vector2(maxY-minY,maxX-minX));
+                        particleTimers[activeAbility].Start(2);
+                        break;
+                    case Ability.AbilityType.SPAWN:
+                        EmitSignal(SignalName.SparkleParticleToggle, true, mouseIndex, new Vector2(maxY-minY,maxX-minX));
+                        particleTimers[activeAbility].Start(2);
+                        break;
+                    case Ability.AbilityType.ORDER:
+                        EmitSignal(SignalName.SparkleParticleToggle, true, mouseIndex, new Vector2(maxY-minY,maxX-minX));
+                        particleTimers[activeAbility].Start(2);
+                        break;
+                }
 
         //Activate Ability Cooldown
         cooldownTimers[activeAbility].Start(abilities[activeAbility].cooldown);
