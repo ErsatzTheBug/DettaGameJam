@@ -251,7 +251,6 @@ script = ExtResource("11_j4tfx")
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
 layer = 20
-follow_viewport_enabled = true
 
 [node name="PawseRoot" type="Control" parent="PawseLayer" unique_id=130663713]
 layout_mode = 3
@@ -262,7 +261,6 @@ offset_bottom = 40.0
 [node name="TransitionLayer (LGBT)" type="CanvasLayer" parent="." unique_id=1347396516]
 process_mode = 3
 layer = 100
-follow_viewport_enabled = true
 
 [node name="TransRoot" type="Control" parent="TransitionLayer (LGBT)" unique_id=1587871385]
 layout_mode = 3
@@ -273,7 +271,6 @@ offset_bottom = 40.0
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1081873191]
 process_mode = 3
 layer = 128
-follow_viewport_enabled = true
 
 [node name="DebugRoot" type="Control" parent="DebugLayer" unique_id=877658488]
 layout_mode = 3
