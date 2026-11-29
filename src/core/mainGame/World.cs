@@ -8,6 +8,12 @@ public partial class World : Node2D
 	[Export] public LogicGrid grid;
 	[Export] public MapPainter mapPainter;
 
+	[Export] public Texture2D neutralTexture;
+	[Export] public Texture2D playerTexture;
+	[Export] public Texture2D enemyTexture;
+	[Export] public Texture2D playerShieldTexture;
+	[Export] public Texture2D enemyShieldTexture;
+
 	[Export] public float playerSpeed = 0.8f;
 	[Export] public float enemySpeed = 1f;
 
