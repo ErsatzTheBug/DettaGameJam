@@ -312,6 +312,10 @@ text_direction = 1
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
 layer = 20
+<<<<<<< Updated upstream
+=======
+follow_viewport_enabled = true
+>>>>>>> Stashed changes
 script = ExtResource("23_4p2nm")
 
 [node name="PawseRoot" type="Control" parent="PawseLayer" unique_id=130663713]
