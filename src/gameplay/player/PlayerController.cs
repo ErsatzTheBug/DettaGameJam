@@ -119,9 +119,9 @@ public partial class PlayerController : Node2D
 		GD.Print(activeAbility);
 	}
 
-    public string GetEventAction(InputEvent @event)
-    {
-        foreach (String action in InputMap.GetActions())
+	public string GetEventAction(InputEvent @event)
+	{
+		foreach (String action in InputMap.GetActions())
 		{
 			if (@event.IsActionPressed(action))
 			{
@@ -139,8 +139,8 @@ public partial class PlayerController : Node2D
 
 
 
-    private void HandleAbility()
-    {
+	private void HandleAbility()
+	{
 		//Check if ability is OffCooldown
 		if (cooldownTimers[activeAbility].TimeLeft!=0)
 		{
@@ -153,7 +153,7 @@ public partial class PlayerController : Node2D
 
 
 		//Get Target Cells
-    	Vector2 mouseIndex = GetMouseIndex();
+		Vector2 mouseIndex = GetMouseIndex();
 		int minY = Mathf.Clamp((int) mouseIndex.Y - (int) abilities[activeAbility].areaOfEffect,0,99);
 		int maxY = Mathf.Clamp((int) mouseIndex.Y + (int) abilities[activeAbility].areaOfEffect,0,99);
 		int minX = Mathf.Clamp((int) mouseIndex.X - (int) abilities[activeAbility].areaOfEffect,0,99);
@@ -193,28 +193,28 @@ public partial class PlayerController : Node2D
 	}
 
 	private void HandleOrder(int index)
-    {
-        throw new NotImplementedException();
-    }
+	{
+		throw new NotImplementedException();
+	}
 
 
-    private void HandleSpawn(int index)
-    {
-        throw new NotImplementedException();
-    }
+	private void HandleSpawn(int index)
+	{
+		throw new NotImplementedException();
+	}
 
 
-    private void HandleShield(int index)
-    {
-        if (world.grid.unitPosition[index] != -1)
+	private void HandleShield(int index)
+	{
+		if (world.grid.unitPosition[index] != -1)
 		{
 			int unitIndex = world.grid.unitPosition[index];
 			world._onUnitGainsShield(world.units[unitIndex]);
 		}
-    }
+	}
 
 
-    private void HandleHurt(int index)
+	private void HandleHurt(int index)
 	{
 		if (world.grid.unitPosition[index] != -1)
 		{
@@ -225,13 +225,13 @@ public partial class PlayerController : Node2D
 
 
 	private Vector2 GetMouseIndex()
-    {
-        Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
-        clickposition.X = Mathf.Round(clickposition.X / 64);
-        clickposition.Y = Mathf.Round(clickposition.Y / 64);
-        GD.Print("ClickPosition: " + clickposition);
+	{
+		Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
+		clickposition.X = Mathf.Round(clickposition.X / 64);
+		clickposition.Y = Mathf.Round(clickposition.Y / 64);
+		GD.Print("ClickPosition: " + clickposition);
 		return clickposition;
-    }
+	}
 
 	private void _onCooldownSparkle()
 	{

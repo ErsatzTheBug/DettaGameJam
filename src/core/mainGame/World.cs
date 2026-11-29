@@ -96,7 +96,7 @@ public partial class World : Node2D
 			Sprite = sprite
 		};
 		units.Add(unit);
-		grid.unitPosition[cell] = units.Count - 1;
+		grid.unitPosition[cell] = unit.id;
 		grid.wallPosition[grid.convertIndex(6, 7)] = true;
 
 	}
@@ -224,24 +224,6 @@ public partial class World : Node2D
 			MoveDownhill(unit, neutralField);
 		}
 
-
-		/*DistanceField field;
-		if(neutralField.distance[unit.cell] != int.MaxValue)
-		{
-			field = neutralField;
-		}
-		else
-		{
-			if(unit.faction == Faction.Player)
-			{
-				field = enemyField;
-			}
-			else
-			{
-				field = playerField;
-			}
-		}
-		MoveDownhill(unit, field); */
 	}
 
 	void MoveDownhill(Unit unit, DistanceField field)
@@ -339,4 +321,12 @@ public partial class World : Node2D
 			return playerSpeed;
 		}
 	}
+
+
+
+
+	//please lord forgive me for my sin of putting all my code in one file
+
+
+	
 }
