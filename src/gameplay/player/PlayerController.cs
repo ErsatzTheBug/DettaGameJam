@@ -193,9 +193,13 @@ public partial class PlayerController : Node2D
 	}
 
 	private void HandleOrder(int index)
-	{
-		throw new NotImplementedException();
-	}
+    {
+        if (world.grid.unitPosition[index] != -1)
+		{
+			int unitIndex = world.grid.unitPosition[index];
+			world.RampageUnit(world.units[unitIndex]);
+		}
+    }
 
 
     private void HandleSpawn(int x, int y)
