@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://kle0ilwp8fxq"]
 
 [ext_resource type="PackedScene" uid="uid://dyh3wklkm7sfn" path="res://src/gameplay/player/PlayerController.tscn" id="1_aps5p"]
-[ext_resource type="PackedScene" uid="uid://gn2k4sjh8mng" path="res://src/levels/LevelGrid.tscn" id="1_tgs4h"]
 [ext_resource type="Script" uid="uid://x5ancafhsef6" path="res://src/core/mainGame/World.cs" id="1_vcumq"]
+[ext_resource type="PackedScene" uid="uid://bas0542nruuji" path="res://src/core/mainGame/LogicGrid.tscn" id="2_72oxv"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
-[ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="2_vcumq"]
 [ext_resource type="Script" uid="uid://cwckgracjpw8o" path="res://src/core/mainGame/DistanceField.cs" id="5_807ul"]
 [ext_resource type="ButtonGroup" uid="uid://be72q03gqe21p" path="res://src/gameplay/player/Abilities/AbilityButtonGroup.tres" id="6_807ul"]
 [ext_resource type="Texture2D" uid="uid://c7jxn3eb4v18c" path="res://assets/art/UI/icons/Abilities.png" id="7_uwnvd"]
@@ -88,13 +87,7 @@ enemyField = NodePath("Fields/enemyField")
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1889299178]
 unique_name_in_owner = true
 
-[node name="LevelGrid" parent="World/LevelRoot" unique_id=1012611687 instance=ExtResource("1_tgs4h")]
-
-[node name="LogicGrid" type="Node2D" parent="World/LevelRoot" unique_id=174797114]
-script = ExtResource("2_vcumq")
-width = 300
-height = 300
-cellSize = 64
+[node name="LogicGrid" parent="World/LevelRoot" unique_id=1212588012 instance=ExtResource("2_72oxv")]
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=486884338]
 unique_name_in_owner = true
@@ -122,17 +115,14 @@ unique_name_in_owner = true
 
 [node name="Fields" type="Node2D" parent="World" unique_id=7488964]
 
-[node name="neutralField" type="Node2D" parent="World/Fields" unique_id=464077291 node_paths=PackedStringArray("grid")]
+[node name="neutralField" type="Node2D" parent="World/Fields" unique_id=464077291]
 script = ExtResource("5_807ul")
-grid = NodePath("../../LevelRoot/LogicGrid")
 
-[node name="playerField" type="Node2D" parent="World/Fields" unique_id=1966547822 node_paths=PackedStringArray("grid")]
+[node name="playerField" type="Node2D" parent="World/Fields" unique_id=1966547822]
 script = ExtResource("5_807ul")
-grid = NodePath("../../LevelRoot/LogicGrid")
 
-[node name="enemyField" type="Node2D" parent="World/Fields" unique_id=208182468 node_paths=PackedStringArray("grid")]
+[node name="enemyField" type="Node2D" parent="World/Fields" unique_id=208182468]
 script = ExtResource("5_807ul")
-grid = NodePath("../../LevelRoot/LogicGrid")
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=2078287783]
 process_mode = 1

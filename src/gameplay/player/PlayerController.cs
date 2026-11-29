@@ -193,19 +193,19 @@ public partial class PlayerController : Node2D
 	}
 
 	private void HandleOrder(int index)
-    {
-        if (world.grid.unitPosition[index] != -1)
+	{
+		if (world.grid.unitPosition[index] != -1)
 		{
 			int unitIndex = world.grid.unitPosition[index];
 			world.RampageUnit(world.units[unitIndex]);
 		}
-    }
+	}
 
 
-    private void HandleSpawn(int x, int y)
-    {
-        world.SpawnUnitAtPos(x,y);
-    }
+	private void HandleSpawn(int x, int y)
+	{
+		world.SpawnUnitAtPos(x,y);
+	}
 
 
 	private void HandleShield(int index)

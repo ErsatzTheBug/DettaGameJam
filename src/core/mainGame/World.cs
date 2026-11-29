@@ -6,6 +6,7 @@ using System.Runtime;
 public partial class World : Node2D
 {
 	[Export] public LogicGrid grid;
+	[Export] public MapPainter mapPainter;
 
 	[Export] public float playerSpeed = 0.8f;
 	[Export] public float enemySpeed = 1f;
@@ -97,7 +98,11 @@ public partial class World : Node2D
 		};
 		units.Add(unit);
 		grid.unitPosition[cell] = unit.id;
-		grid.wallPosition[grid.convertIndex(6, 7)] = true;
+		
+		if(faction != Faction.Neutral)
+		{
+			mapPainter.PaintTile(cell,faction);
+		}
 
 	}
 
@@ -321,6 +326,7 @@ public partial class World : Node2D
 		target.Sprite.Texture = textures[faction];
 		target.ActiveFromTick = tick + 1;
 		neutralDirty = true;
+		mapPainter.PaintTile(target.cell, faction);
 	}
 
 	void MoveUnit(Unit unit, int newCell)
@@ -328,6 +334,7 @@ public partial class World : Node2D
 		grid.unitPosition[unit.cell] = -1;
 		grid.unitPosition[newCell] = unit.id;
 		unit.cell = newCell;
+		mapPainter.PaintTile(newCell, unit.faction);
 	}
 
 	float AggressionOf(Faction faction)

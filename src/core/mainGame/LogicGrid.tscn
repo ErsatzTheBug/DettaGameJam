@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bas0542nruuji"]
+
+[ext_resource type="Script" uid="uid://dfdf20ondr2fj" path="res://src/core/mainGame/LogicGrid.cs" id="1_emr8l"]
+[ext_resource type="Script" uid="uid://dq85epdwaro20" path="res://src/core/mainGame/MapPainter.cs" id="2_tpavt"]
+
+[node name="LogicGrid" type="Node2D" unique_id=1212588012 node_paths=PackedStringArray("mapPainter")]
+script = ExtResource("1_emr8l")
+width = 300
+height = 300
+cellSize = 64
+mapPainter = NodePath("MapPainter")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1619150136]
+
+[node name="MapPainter" type="Node2D" parent="." unique_id=1446419955 node_paths=PackedStringArray("grid")]
+script = ExtResource("2_tpavt")
+grid = NodePath("..")
