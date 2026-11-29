@@ -119,17 +119,8 @@ enemyField = NodePath("Fields/enemyField")
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=1889299178]
 unique_name_in_owner = true
 
-<<<<<<< HEAD
 [node name="LogicGrid" parent="World/LevelRoot" unique_id=1212588012 instance=ExtResource("2_72oxv")]
-=======
-[node name="LevelGrid" parent="World/LevelRoot" unique_id=1012611687 instance=ExtResource("1_tgs4h")]
 
-[node name="LogicGrid" type="Node2D" parent="World/LevelRoot" unique_id=174797114]
-script = ExtResource("2_vcumq")
-width = 100
-height = 100
-cellSize = 64
->>>>>>> a2d9cf3f14cbac773a704da932a4708c4ab14891
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=486884338]
 unique_name_in_owner = true
