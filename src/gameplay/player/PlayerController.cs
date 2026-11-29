@@ -46,26 +46,26 @@ public partial class PlayerController : Node2D
     public override void _Ready()
     {
         
-		for (int i = 0; i < cooldownTimers.Length; i++)
-		{
-			cooldownTimers[i].Start(abilities[i].delay);
-			switch (abilities[i].abilityType)
-			{
-				case Ability.AbilityType.HURT:
-					EmitSignal(SignalName.SparkleDisable);
-					break;
-				case Ability.AbilityType.SHIELD:
-					EmitSignal(SignalName.ShieldDisable);
-					break;
-				case Ability.AbilityType.SPAWN:
-					EmitSignal(SignalName.SpawnDisable);
-					break;
-				case Ability.AbilityType.ORDER:
-					EmitSignal(SignalName.CommandDisable);
-					break;
-			}
-		}
-		
+        for (int i = 0; i < cooldownTimers.Length; i++)
+        {
+            cooldownTimers[i].Start(abilities[i].delay);
+            switch (abilities[i].abilityType)
+            {
+                case Ability.AbilityType.HURT:
+                    EmitSignal(SignalName.SparkleDisable);
+                    break;
+                case Ability.AbilityType.SHIELD:
+                    EmitSignal(SignalName.ShieldDisable);
+                    break;
+                case Ability.AbilityType.SPAWN:
+                    EmitSignal(SignalName.SpawnDisable);
+                    break;
+                case Ability.AbilityType.ORDER:
+                    EmitSignal(SignalName.CommandDisable);
+                    break;
+            }
+        }
+        
     }
 
     public override void _Input(InputEvent @event)
