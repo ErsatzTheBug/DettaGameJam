@@ -1,92 +1,152 @@
 [gd_scene format=3 uid="uid://bf3b1mg555vlv"]
 
 [ext_resource type="Script" uid="uid://c0vgv618apo3q" path="res://src/core/Menu/start.gd" id="1_gdcny"]
-[ext_resource type="Texture2D" uid="uid://bw0h17ii0bevq" path="res://src/core/Menu/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png" id="2_e1kjr"]
+[ext_resource type="Texture2D" uid="uid://ds4wn6e2opl74" path="res://src/core/Menu/start.png" id="2_5rchv"]
+[ext_resource type="FontFile" uid="uid://bgx2ne1uj0q1n" path="res://src/core/Menu/Daydream DEMO.otf" id="3_2airu"]
+[ext_resource type="Texture2D" uid="uid://b7f8c6m8ru4iv" path="res://src/core/Menu/Butt.png" id="4_wu687"]
+[ext_resource type="Texture2D" uid="uid://iguabkipi3ke" path="res://src/core/Menu/Sparkle_fx.png" id="5_2airu"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rchv"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5rchv"]
+content_margin_right = 80.0
+texture = ExtResource("4_wu687")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2airu"]
+content_margin_right = 80.0
+texture = ExtResource("4_wu687")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hgopm"]
+content_margin_right = 80.0
+texture = ExtResource("4_wu687")
+modulate_color = Color(0.7784455, 0.7784455, 0.7784455, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sm6u0"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ppw6"]
+lifetime_randomness = 0.35
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.15
+initial_velocity_max = 138.89
+gravity = Vector3(0, -90, 0)
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.48999998
+anim_speed_min = 0.19999999
+anim_speed_max = 0.19999999
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 7.85
+turbulence_noise_scale = 4.785
+turbulence_noise_speed_random = 0.5
+turbulence_influence_max = 0.43600002
+turbulence_initial_displacement_min = -34.1
+turbulence_initial_displacement_max = 25.100002
 
 [node name="Start" type="Node2D" unique_id=115870189]
+scale = Vector2(1.6484002, 1.6532443)
 script = ExtResource("1_gdcny")
 
-[node name="Screenshot20261128At104621MonarchButterflyTemplateWithCircularPlaceholderPremiumPsd" type="Sprite2D" parent="." unique_id=155249024]
-position = Vector2(580.75, 327.25)
-scale = Vector2(1.844992, 1.3159509)
-texture = ExtResource("2_e1kjr")
+[node name="MenuBackground" type="Sprite2D" parent="." unique_id=155249024]
+position = Vector2(582.0795, 325.7232)
+scale = Vector2(0.6063328, 0.60319126)
+texture = ExtResource("2_5rchv")
 
-[node name="Label" type="Label" parent="." unique_id=274949504]
-anchors_preset = 5
+[node name="Title" type="Label" parent="MenuBackground" unique_id=274949504]
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = 236.0
-offset_top = 22.0
-offset_right = 929.00006
-offset_bottom = 131.0
+anchor_bottom = 0.5
+offset_left = -1396.7275
+offset_top = -980.7241
+offset_right = -522.72754
+offset_bottom = -851.7241
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9913718, 0.8436916, 0.72258705, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 15
+theme_override_constants/shadow_offset_y = 15
+theme_override_constants/outline_size = 25
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
 theme_override_font_sizes/font_size = 79
 text = "Wave of Luck"
 horizontal_alignment = 1
 
-[node name="Start" type="Button" parent="." unique_id=1635953161]
+[node name="Start" type="Button" parent="MenuBackground" unique_id=1635953161]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 362.5
-offset_top = 215.0
-offset_right = 811.24994
-offset_bottom = 278.5
+offset_left = -1171.6102
+offset_top = -700.947
+offset_right = -747.6103
+offset_bottom = -536.947
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2airu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hgopm")
 text = "Start Game"
+text_direction = 1
 
-[node name="Close" type="Button" parent="." unique_id=1862936865]
+[node name="Close" type="Button" parent="MenuBackground" unique_id=1862936865]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 362.5
-offset_top = 426.0
-offset_right = 811.25
-offset_bottom = 489.5
+offset_left = -1171.6102
+offset_top = -290.80786
+offset_right = -747.6103
+offset_bottom = -126.80792
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2airu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hgopm")
 text = "Close
 "
+text_direction = 1
 
-[node name="Options" type="Button" parent="." unique_id=125434904]
+[node name="Options" type="Button" parent="MenuBackground" unique_id=125434904]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 364.5
-offset_top = 325.0
-offset_right = 807.25
-offset_bottom = 393.75
+offset_left = -1171.6102
+offset_top = -497.38162
+offset_right = -747.6103
+offset_bottom = -333.38162
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2airu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hgopm")
 text = "Options"
+text_direction = 1
 
 [node name="Options2" type="Panel" parent="." unique_id=1494579056]
 visible = false
@@ -99,43 +159,69 @@ offset_right = 582.5
 offset_bottom = 312.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="Op_Label" type="Label" parent="Options2" unique_id=1675052645]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -98.5
-offset_top = -282.0
-offset_right = 99.5
-offset_bottom = -210.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 52
-text = "Options"
-
-[node name="back" type="Button" parent="Options2" unique_id=1857735261]
+[node name="op_label" type="Label" parent="Options2" unique_id=1886302462]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -576.0
-offset_top = 259.0
-offset_right = -361.61707
-offset_bottom = 322.5
+offset_left = -128.72668
+offset_top = -174.08934
+offset_right = 95.273315
+offset_bottom = -123.08934
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.9888846, 1)
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_color = Color(0.9205664, 0.5764959, 0.24192557, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5rchv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5rchv")
-text = "Back"
+theme_override_constants/shadow_offset_x = 15
+theme_override_constants/shadow_offset_y = 15
+theme_override_constants/outline_size = 25
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
+theme_override_font_sizes/font_size = 31
+text = "Options"
+horizontal_alignment = 1
 
-[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
-[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[node name="back" type="Button" parent="Options2" unique_id=1599396815]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -557.02075
+offset_top = 216.65753
+offset_right = -345.02075
+offset_bottom = 298.65753
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("3_2airu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_5rchv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2airu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hgopm")
+text = "Back"
+text_direction = 1
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=978499787]
+material = SubResource("CanvasItemMaterial_sm6u0")
+position = Vector2(-48.531906, -19.355883)
+amount = 7
+texture = ExtResource("5_2airu")
+explosiveness = 0.16
+randomness = 0.05
+interpolate = false
+fract_delta = false
+process_material = SubResource("ParticleProcessMaterial_8ppw6")
+
+[connection signal="pressed" from="MenuBackground/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MenuBackground/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="MenuBackground/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Options2/back" to="." method="_on_back_pressed"]

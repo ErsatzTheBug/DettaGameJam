@@ -1,6 +1,4 @@
-[gd_scene format=3 uid="uid://8h136y5o5cpd"]
-
-[ext_resource type="Texture2D" uid="uid://bw0h17ii0bevq" path="res://src/core/Menu/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png" id="2_5yleq"]
+[gd_scene format=3 uid="uid://dex2h8feoru3k"]
 
 [sub_resource type="GDScript" id="GDScript_8kubv"]
 script/source = "extends Control
@@ -58,6 +56,9 @@ func _on_back_pressed() -> void:
 	options_2.visible = false
 "
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7wlyf"]
+load_path = "res://.godot/imported/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png-9f715085f67054e03767d479d229a14d.ctex"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5iys"]
 
 [node name="Menu" type="Control" unique_id=1948984907]
@@ -72,7 +73,7 @@ script = SubResource("GDScript_8kubv")
 [node name="Screenshot20261128At104621MonarchButterflyTemplateWithCircularPlaceholderPremiumPsd" type="Sprite2D" parent="." unique_id=353350614]
 position = Vector2(580.75, 327.25)
 scale = Vector2(1.844992, 1.3159509)
-texture = ExtResource("2_5yleq")
+texture = SubResource("CompressedTexture2D_7wlyf")
 
 [node name="Label" type="Label" parent="." unique_id=1493021624]
 layout_mode = 1

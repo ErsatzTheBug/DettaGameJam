@@ -1,10 +1,10 @@
 extends Node2D
-@onready var label: Label = $Label
-@onready var start: Button = $Start
-@onready var close: Button = $Close
-@onready var options: Button = $Options
+@onready var label: Label = $MenuBackground/Title
+@onready var start: Button = $MenuBackground/Start
+@onready var close: Button = $MenuBackground/Close
+@onready var options: Button = $MenuBackground/Options
 @onready var options2: Control = $Options2
-@onready var op_label: Label = $Options2/Op_Label
+@onready var op_label: Label = $Options2/op_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw0h17ii0bevq"
-path="res://.godot/imported/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png-9f715085f67054e03767d479d229a14d.ctex"
+uid="uid://iguabkipi3ke"
+path="res://.godot/imported/Sparkle_fx.png-dccbab6073a7b035cea2a5cf4667e6f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/core/Menu/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png"
-dest_files=["res://.godot/imported/Screenshot 2026-11-28 at 10-46-21 Monarch butterfly template with circular placeholder Premium PSD.png-9f715085f67054e03767d479d229a14d.ctex"]
+source_file="res://src/core/Menu/Sparkle_fx.png"
+dest_files=["res://.godot/imported/Sparkle_fx.png-dccbab6073a7b035cea2a5cf4667e6f1.ctex"]
 
 [params]
 
