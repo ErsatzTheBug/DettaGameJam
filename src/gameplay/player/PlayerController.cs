@@ -196,7 +196,11 @@ public partial class PlayerController : Node2D
 
     private void HandleShield(int index)
     {
-        throw new NotImplementedException();
+        if (world.grid.unitPosition[index] != -1)
+		{
+			int unitIndex = world.grid.unitPosition[index];
+			world._onUnitGainsShield(world.units[unitIndex]);
+		}
     }
 
 

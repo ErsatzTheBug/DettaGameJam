@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public enum Faction { Neutral, Player, Enemy}
+public enum Faction { Neutral, Player, Enemy, PlayerShield, EnemyShield}
 
 
 public partial class LogicGrid : Node2D

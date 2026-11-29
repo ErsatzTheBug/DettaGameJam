@@ -7,6 +7,7 @@ public partial class Unit : Node
 		public int cell;
 		public Faction faction;
 		public bool Alive = true;
+		public bool hasShield = false;
 		public Sprite2D Sprite;
 		public float Charge;
 		public int ActiveFromTick;
