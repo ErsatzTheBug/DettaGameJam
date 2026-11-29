@@ -5,8 +5,21 @@ using System.Collections.Generic;
 public partial class World : Node2D
 {
 	[Export] public LogicGrid grid;
+
+	[Export] public float playerSpeed = 0.8f;
+	[Export] public float enemySpeed = 1f;
+
+	[Export] public float enemyAggression = 2f;
+	[Export] public float playerAggression = 1f;
+
+	[Export] public int neutralPercent = 50;
+
+	[Export] public DistanceField neutralField;
+	[Export] public DistanceField playerField;
+	[Export] public DistanceField enemyField;
 	
-	List<Unit> units = new();
+	
+	public List<Unit> units = new();
 
 	Dictionary<Faction, Texture2D> textures = new();
 
@@ -17,7 +30,6 @@ public partial class World : Node2D
 	int tick;
 	bool neutralDirty = true; //recalc neutral field
 
-	DistanceField neutralField, playerField, enemyField;
 	List<int> sources = new();
 	List<int> order = new();
 	Random rng = new();
@@ -31,27 +43,19 @@ public partial class World : Node2D
 		textures[Faction.Player]  = MakeTexture(new Color(0.2f, 0.5f, 1.0f), grid.cellSize);
 		textures[Faction.Enemy]   = MakeTexture(new Color(1.0f, 0.3f, 0.3f), grid.cellSize);
 
-		for(int i = 0; i < 1500;i++)
+		int neutralAmount = (int)((grid.width * grid.height) * (neutralPercent/100f));
+		for(int i = 0; i < neutralAmount;i++)
 		{
 			SpawnUnit(Faction.Neutral);
 		}
 		SpawnUnit(Faction.Player);
 		SpawnUnit(Faction.Enemy);
 
-		neutralField = new DistanceField(grid);
-		playerField = new DistanceField(grid);
-		enemyField = new DistanceField(grid);
 
 		for(int i = 0; i < units.Count; i++)
 		{
 			order.Add(i);
 		}
-		/*camera = new Camera2D
-		{
-			Position = new Vector2(gridWidth * cellSize/2f, gridHeiht * cellSize /2f),
-			Zoom = new Vector2(0.15f,0.15f)
-		};
-		AddChild(camera); */
 	}
 
 	//temp. create placeholder image
@@ -87,19 +91,8 @@ public partial class World : Node2D
 		};
 		units.Add(unit);
 		grid.unitPosition[cell] = units.Count - 1;
+		grid.wallPosition[grid.convertIndex(6,7)] = true;
 
-	}
-
-		static float SpeedOf(Faction f)
-	{
-		if(f == Faction.Enemy)
-		{
-			return 1f;
-		}
-		else
-		{
-			return 0.8f;
-		}
 	}
 	
 	public override void _Process(double delta)
@@ -203,7 +196,30 @@ public partial class World : Node2D
 
 		//move
 		
-		DistanceField field;
+		DistanceField enemyTargetField = (unit.faction == Faction.Player) ? enemyField : playerField;
+		
+		int distanceNeutral = neutralField.distance[unit.cell];
+		int distanceEnemy = enemyTargetField.distance[unit.cell];
+
+		bool neutralReachable = distanceNeutral != int.MaxValue;
+		bool enemyReachable = distanceEnemy != int.MaxValue;
+
+		if(!neutralReachable && !enemyReachable) return;
+
+		bool chaseEnemy = !neutralReachable || (enemyReachable && distanceEnemy <= distanceNeutral * AggressionOf(unit.faction));
+		
+
+		if(chaseEnemy)
+		{
+			MoveDownhill(unit, enemyTargetField);
+		}
+		else
+		{
+			MoveDownhill(unit, neutralField);
+		}
+
+
+		/*DistanceField field;
 		if(neutralField.distance[unit.cell] != int.MaxValue)
 		{
 			field = neutralField;
@@ -219,7 +235,7 @@ public partial class World : Node2D
 				field = playerField;
 			}
 		}
-		MoveDownhill(unit, field);
+		MoveDownhill(unit, field); */
 	}
 
 	void MoveDownhill(Unit unit, DistanceField field)
@@ -253,7 +269,7 @@ public partial class World : Node2D
 		if(best != -1) MoveUnit(unit,best);
 	}
 
-	void Kill(Unit unit)
+	public void Kill(Unit unit)
 	{
 	unit.Alive = false;
 	grid.unitPosition[unit.cell] = -1;
@@ -273,5 +289,29 @@ public partial class World : Node2D
 	grid.unitPosition[unit.cell] = -1;
 	grid.unitPosition[newCell] = unit.id;
 	unit.cell = newCell;
+	}
+
+	float AggressionOf(Faction faction)
+	{
+		if(faction == Faction.Enemy)
+		{
+			return enemyAggression;
+		}
+		else
+		{
+			return playerAggression;
+		}
+	}
+
+	float SpeedOf(Faction f)
+	{
+		if(f == Faction.Enemy)
+		{
+			return enemySpeed;
+		}
+		else
+		{
+			return playerSpeed;
+		}
 	}
 }

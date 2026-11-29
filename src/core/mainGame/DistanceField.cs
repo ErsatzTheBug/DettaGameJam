@@ -2,16 +2,15 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public class DistanceField
+public partial class DistanceField :Node2D
 {
-	readonly LogicGrid grid;
-    public readonly int[] distance;
-	readonly int[] queue;
+	[Export] public LogicGrid grid;
+	public int[] distance;
+	int[] queue;
 	static readonly (int x,int y)[] dirs = { (1,0), (-1,0), (0,1), (0, -1) };
 
-    public DistanceField(LogicGrid grid)
+	public override void _Ready()
 	{
-		this.grid = grid;
 		distance = new int[grid.width * grid.height];
 		queue = new int[grid.width * grid.height];
 	}

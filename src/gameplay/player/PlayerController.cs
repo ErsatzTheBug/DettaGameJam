@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 
 public partial class PlayerController : Node2D
@@ -9,12 +10,14 @@ public partial class PlayerController : Node2D
 	[Export] float speed = 200;
 	[Export] Ability[] abilities;
 	[Export] float scrollSpeed = 1.05f;
+	[Export] World world;
 	int activeAbility;
 
 	
 
 	public override void _Ready()
 	{
+		
 	}
 
 	public override void _Input(InputEvent @event) {
@@ -40,7 +43,7 @@ public partial class PlayerController : Node2D
 		if (toggledOn)
 		{
 			GD.Print("Button1 toggled on");
-			activeAbility = 1;
+			activeAbility = 0;
 		}
 		else
 		{
@@ -53,7 +56,7 @@ public partial class PlayerController : Node2D
 		if (toggledOn)
 		{
 			GD.Print("Button2 toggled on");
-			activeAbility = 2;
+			activeAbility = 1;
 		}
 		else
 		{
@@ -66,7 +69,7 @@ public partial class PlayerController : Node2D
 		if (toggledOn)
 		{
 			GD.Print("Button3 toggled on");
-			activeAbility = 3;
+			activeAbility = 2;
 		}
 		else
 		{
@@ -79,7 +82,7 @@ public partial class PlayerController : Node2D
 		if (toggledOn)
 		{
 			GD.Print("Button4 toggled on");
-			activeAbility = 4;
+			activeAbility = 3;
 		}
 		else
 		{
@@ -98,10 +101,10 @@ public partial class PlayerController : Node2D
 			}
 		}
 		return "you breathed wrong";
-    }
+	}
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
 	{
 		HandleMovement(delta);
 	}
@@ -110,20 +113,77 @@ public partial class PlayerController : Node2D
 
     private void HandleAbility()
     {
-		Vector2 clickposition = new Vector2(0,0);
-        clickposition = playerCamera.Position + GetGlobalMousePosition();
-		clickposition.X = Mathf.Round(clickposition.X / 64);
-		clickposition.Y = Mathf.Round(clickposition.Y / 64);
-		GD.Print("ClickPosition: " + clickposition);
+    	Vector2 mouseIndex = GetMouseIndex();
+		switch (abilities[activeAbility].abilityType)
+		{
+			case Ability.AbilityType.HURT : HandleHurt(mouseIndex);
+			break;
+			case Ability.AbilityType.SHIELD : handleShield(mouseIndex);
+			break; 
+			case Ability.AbilityType.SPAWN : HandleSpawn(mouseIndex);
+			break; 
+			case Ability.AbilityType.ORDER : HandleOrder(mouseIndex);
+			break; 
+		}
 		
+		
+		
+		
+    }
 
+    private void HandleOrder(Vector2 mouseIndex)
+    {
+        throw new NotImplementedException();
     }
 
 
-    private void HandleMovement(double delta)
+    private void HandleSpawn(Vector2 mouseIndex)
     {
+        throw new NotImplementedException();
+    }
 
-        Vector2 position = Position;
+
+    private void handleShield(Vector2 mouseIndex)
+    {
+        throw new NotImplementedException();
+    }
+
+
+    private void HandleHurt(Vector2 mouseIndex)
+    {
+		int minY = Mathf.Clamp((int) mouseIndex.Y - (int) abilities[activeAbility].areaOfEffect,0,99);
+		int maxY = Mathf.Clamp((int) mouseIndex.Y + (int) abilities[activeAbility].areaOfEffect,0,99);
+		int minX = Mathf.Clamp((int) mouseIndex.X - (int) abilities[activeAbility].areaOfEffect,0,99);
+		int maxX = Mathf.Clamp((int) mouseIndex.X + (int) abilities[activeAbility].areaOfEffect,0,99);
+        for (int j = minY; j < maxY; j++)
+		{
+			for (int i = minX; i < maxX; i++)
+			{
+				int index = world.grid.convertIndex(i,j);
+				if (world.grid.unitPosition[index]!=-1)
+				{
+					int unitIndex = world.grid.unitPosition[index];
+					world.Kill(world.units[unitIndex]) ;
+					GD.Print("killed cell at X: "+ i + "Y: "+ j);
+				}
+			}
+		}
+    }
+
+
+    private Vector2 GetMouseIndex()
+    {
+        Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
+        clickposition.X = Mathf.Round(clickposition.X / 64);
+        clickposition.Y = Mathf.Round(clickposition.Y / 64);
+        GD.Print("ClickPosition: " + clickposition);
+		return clickposition;
+    }
+
+	private void HandleMovement(double delta)
+	{
+
+		Vector2 position = Position;
 
 		// Get the input direction and handle the movement/deceleration.
 		Vector2 direction = Input.GetVector("inputLeft", "inputRight", "inputUp", "inputDown");
@@ -135,6 +195,6 @@ public partial class PlayerController : Node2D
 
 		Position = position;
 
-    }
+	}
 
 }
