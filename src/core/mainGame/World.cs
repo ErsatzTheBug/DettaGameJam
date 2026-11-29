@@ -119,7 +119,7 @@ public partial class World : Node2D
         addUnitCount(unit.faction, 1);
         if(faction != Faction.Neutral)
         {
-            grid.mapPainter.PaintTile(cell,faction);
+            //grid.mapPainter.PaintTile(cell,faction);
         }
 
     }
@@ -371,7 +371,7 @@ public partial class World : Node2D
         target.ActiveFromTick = tick + 1;
         neutralDirty = true;
         addUnitCount(faction,1);
-        grid.mapPainter.PaintTile(target.cell, faction);
+        //grid.mapPainter.PaintTile(target.cell, faction);
     }
 
     void MoveUnit(Unit unit, int newCell)
@@ -379,7 +379,7 @@ public partial class World : Node2D
         grid.unitPosition[unit.cell] = -1;
         grid.unitPosition[newCell] = unit.id;
         unit.cell = newCell;
-        grid.mapPainter.PaintTile(newCell, unit.faction);
+        //grid.mapPainter.PaintTile(newCell, unit.faction);
     }
 
     float AggressionOf(Faction faction)

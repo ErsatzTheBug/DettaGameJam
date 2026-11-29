@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://x5ancafhsef6" path="res://src/core/mainGame/World.cs" id="1_vcumq"]
 [ext_resource type="Texture2D" uid="uid://cs68fnu3a7f6m" path="res://assets/art/gameplay/friendly/FriendlyButterFly.tres" id="2_4p2nm"]
 [ext_resource type="PackedScene" uid="uid://bas0542nruuji" path="res://src/core/mainGame/LogicGrid.tscn" id="2_72oxv"]
-[ext_resource type="Texture2D" uid="uid://dih3tkrsatgf0" path="res://assets/art/gameplay/friendly/Butterfly_unit.png" id="2_bnadi"]
 [ext_resource type="Script" uid="uid://c7lgdwx4xscx" path="res://src/gameplay/hostiles/HostileController.cs" id="2_tgs4h"]
 [ext_resource type="Script" uid="uid://cwckgracjpw8o" path="res://src/core/mainGame/DistanceField.cs" id="5_807ul"]
 [ext_resource type="ButtonGroup" uid="uid://be72q03gqe21p" path="res://src/gameplay/player/Abilities/AbilityButtonGroup.tres" id="6_807ul"]
