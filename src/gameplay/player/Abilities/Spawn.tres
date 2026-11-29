@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_6xusv")
 name = "Spawn"
+delay = 5.0
 cooldown = 20.0
 areaOfEffect = 5.0
 abilityType = 2

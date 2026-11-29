@@ -1,5 +1,5 @@
 extends GPUParticles2D
-@onready var blim: AudioStreamPlayer2D =	$World/EffectRoot/GPUParticles2D/AudioStreamSparkle
+@onready var blim: AudioStreamPlayer2D = $AudioStreamSparkle
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,7 +24,7 @@ func _on_emmision_trigger(active: bool, area_position: Vector2 = Vector2.ZERO, a
 	if mat:
 		mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 		# Box extents use half-sizes (distance from center to edge)
-		mat.emission_box_extents = Vector3(area_size.x / 2.0, area_size.y / 2.0, 0.0)
+		mat.emission_box_extents = Vector3(area_size.x, area_size.y, 0.0)
 
 		emitting = true
 		blim.play()
