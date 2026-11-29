@@ -300,8 +300,8 @@ public partial class PlayerController : Node2D
     private Vector2 GetMouseIndex()
     {
         Vector2 clickposition = playerCamera.Position + GetGlobalMousePosition();
-        clickposition.X = Mathf.Round(clickposition.X / 64);
-        clickposition.Y = Mathf.Round(clickposition.Y / 64);
+        clickposition.X = Mathf.Round(clickposition.X / world.grid.cellSize);
+        clickposition.Y = Mathf.Round(clickposition.Y / world.grid.cellSize);
         GD.Print("ClickPosition: " + clickposition);
         return clickposition;
     }

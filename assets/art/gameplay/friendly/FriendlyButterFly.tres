@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cs68fnu3a7f6m"]
+
+[ext_resource type="Texture2D" uid="uid://dih3tkrsatgf0" path="res://assets/art/gameplay/friendly/Butterfly_unit.png" id="1_bw4yo"]
+
+[resource]
+atlas = ExtResource("1_bw4yo")
+region = Rect2(0, 0, 64, 64)
