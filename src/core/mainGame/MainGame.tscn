@@ -16,6 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://d00lq54pn5qaq" path="res://assets/art/UI/icons/AbilitiesCooldown.png" id="9_t7qok"]
 [ext_resource type="Script" uid="uid://c3kldmkuyeeg1" path="res://src/gameplay/interactables/Abilities/AbilityButton3.cs" id="10_t7qok"]
 [ext_resource type="Script" uid="uid://d3g6wi7x7j2x2" path="res://src/gameplay/interactables/Abilities/AbilityButton4.cs" id="11_j4tfx"]
+[ext_resource type="Script" uid="uid://cqqn8mvlc0clk" path="res://src/core/mainGame/hud_root.gd" id="11_qi5wa"]
+[ext_resource type="Texture2D" uid="uid://maj388xwvdvm" path="res://assets/art/UI/Leiste+.png" id="12_4p2nm"]
+[ext_resource type="Texture2D" uid="uid://cj6ab047xkves" path="res://assets/art/UI/Leiste-.png" id="20_jfawk"]
+[ext_resource type="FontFile" uid="uid://bgx2ne1uj0q1n" path="res://assets/art/UI/font/Daydream DEMO.otf" id="21_bnadi"]
+[ext_resource type="Texture2D" uid="uid://b7f8c6m8ru4iv" path="res://assets/art/UI/icons/Butt.png" id="22_5b26o"]
+[ext_resource type="Script" uid="uid://dv30aknrnrfvb" path="res://src/core/mainGame/pawse_layer.gd" id="23_4p2nm"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0cqxh"]
 blend_mode = 1
@@ -101,6 +107,25 @@ region = Rect2(192, 0, 64, 96)
 atlas = ExtResource("9_t7qok")
 region = Rect2(192, 0, 64, 96)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v3y10"]
+content_margin_right = 80.0
+texture = ExtResource("22_5b26o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ubpg0"]
+content_margin_right = 80.0
+texture = ExtResource("22_5b26o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4va2"]
+content_margin_right = 80.0
+texture = ExtResource("22_5b26o")
+modulate_color = Color(0.7784455, 0.7784455, 0.7784455, 1)
+
+[sub_resource type="InputEventKey" id="InputEventKey_67bv0"]
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_r5iys"]
+events = [SubResource("InputEventKey_67bv0")]
+
 [node name="MainGame" type="Node" unique_id=639368157]
 process_mode = 3
 
@@ -162,7 +187,6 @@ script = ExtResource("7_oigee")
 [node name="AudioStreamSparkle" type="AudioStreamPlayer2D" parent="World/EffectRoot/GPUParticles2D" unique_id=1470062331]
 stream = ExtResource("8_4xhur")
 autoplay = true
-parameters/looping = true
 script = ExtResource("9_mbrad")
 
 [node name="Fields" type="Node2D" parent="World" unique_id=7488964]
@@ -190,6 +214,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("11_qi5wa")
 
 [node name="CenterContainer" type="CenterContainer" parent="HudLayer/HudRoot" unique_id=1627938994]
 layout_mode = 1
@@ -198,15 +223,21 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -146.0
-offset_top = -100.0
-offset_right = 146.0
+offset_left = -144.0
+offset_top = -208.0
+offset_right = 148.0
+offset_bottom = -108.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="ButtonContainer" type="HBoxContainer" parent="HudLayer/HudRoot/CenterContainer" unique_id=1128349762]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1039365006]
+position = Vector2(166, 34.995)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("12_4p2nm")
 
 [node name="AbilityButton1" type="TextureButton" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1582437062]
 layout_mode = 2
@@ -248,15 +279,115 @@ texture_normal = SubResource("AtlasTexture_p1bud")
 texture_disabled = SubResource("AtlasTexture_bhupv")
 script = ExtResource("11_j4tfx")
 
+[node name="Sprite2D2" type="Sprite2D" parent="HudLayer/HudRoot/CenterContainer/ButtonContainer" unique_id=1991044489]
+position = Vector2(166, 34.995)
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("20_jfawk")
+
+[node name="Esc" type="Button" parent="HudLayer/HudRoot" unique_id=400624072]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -952.0
+offset_top = -532.0
+offset_right = -655.0
+offset_bottom = -450.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("21_bnadi")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_v3y10")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ubpg0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k4va2")
+shortcut = SubResource("Shortcut_r5iys")
+text = "ESC"
+text_direction = 1
+
 [node name="PawseLayer" type="CanvasLayer" parent="." unique_id=930416795]
 process_mode = 2
 layer = 20
+<<<<<<< Updated upstream
+=======
+follow_viewport_enabled = true
+script = ExtResource("23_4p2nm")
+>>>>>>> Stashed changes
 
 [node name="PawseRoot" type="Control" parent="PawseLayer" unique_id=130663713]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="PauseMenu" type="Panel" parent="PawseLayer/PawseRoot" unique_id=939360125]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.1033844
+anchor_top = -0.28888854
+anchor_right = 0.89661866
+anchor_bottom = 0.7111114
+offset_left = 4.135376
+offset_top = 11.555542
+offset_right = 1884.1353
+offset_bottom = 1051.5555
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="op_label" type="Label" parent="PawseLayer/PawseRoot/PauseMenu" unique_id=389239709]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -220.0
+offset_right = 86.0
+offset_bottom = -169.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9205664, 0.5764959, 0.24192557, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 15
+theme_override_constants/shadow_offset_y = 15
+theme_override_constants/outline_size = 25
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("21_bnadi")
+theme_override_font_sizes/font_size = 31
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="continue" type="Button" parent="PawseLayer/PawseRoot/PauseMenu" unique_id=635223138]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -952.0
+offset_top = 440.0
+offset_right = -618.99994
+offset_bottom = 522.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.66380394, 0.5934433, 0.4743845, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("21_bnadi")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_v3y10")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ubpg0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k4va2")
+text = "Continue
+"
+text_direction = 1
 
 [node name="TransitionLayer (LGBT)" type="CanvasLayer" parent="." unique_id=1347396516]
 process_mode = 3
@@ -294,3 +425,5 @@ offset_bottom = 40.0
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton3" method="_onToggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="World/EntityRoot/PlayerRoot/Player Controller" method="_onAbilityButton4Toggled"]
 [connection signal="toggled" from="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" to="HudLayer/HudRoot/CenterContainer/ButtonContainer/AbilityButton4" method="_onToggled"]
+[connection signal="pressed" from="HudLayer/HudRoot/Esc" to="HudLayer/HudRoot" method="_on_esc_pressed"]
+[connection signal="pressed" from="PawseLayer/PawseRoot/PauseMenu/continue" to="PawseLayer" method="_on_continue_pressed"]
