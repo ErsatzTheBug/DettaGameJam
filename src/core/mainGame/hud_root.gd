@@ -6,6 +6,7 @@ extends Control
 func _ready() -> void:
 	pausemenu.visible = false
 	
+	
 func _on_esc_pressed()-> void:
 	var pauseState = not get_tree().paused
 	get_tree().paused = pauseState
