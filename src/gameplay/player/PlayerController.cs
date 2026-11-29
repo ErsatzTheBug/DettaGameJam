@@ -45,11 +45,21 @@ public partial class PlayerController : Node2D
 		{
 			case "UseAbility": HandleAbility();
 				break;
-			case "ScrollIn" : playerCamera.Zoom = new Vector2(playerCamera.Zoom.X * (scrollSpeed), playerCamera.Zoom.Y * (scrollSpeed));
-				GD.Print("Scrolledin, new zoom ist"+playerCamera.Zoom);
+			case "ScrollIn" : 
+				if (playerCamera.Zoom.X<=2)
+				{
+					playerCamera.Zoom = new Vector2(playerCamera.Zoom.X * (scrollSpeed), playerCamera.Zoom.Y * (scrollSpeed));
+					speed /= scrollSpeed;
+					GD.Print("Scrolledin, new zoom ist"+playerCamera.Zoom);
+				}
 				break;
-			case "ScrollOut" : playerCamera.Zoom = new Vector2(playerCamera.Zoom.X / (scrollSpeed), playerCamera.Zoom.Y / (scrollSpeed));
-				GD.Print("Scrolledout, new zoom ist"+playerCamera.Zoom);
+			case "ScrollOut" : 
+				if (playerCamera.Zoom.X>=0.1)
+				{
+					playerCamera.Zoom = new Vector2(playerCamera.Zoom.X / (scrollSpeed), playerCamera.Zoom.Y / (scrollSpeed));
+					speed *= scrollSpeed;
+					GD.Print("Scrolledout, new zoom ist"+playerCamera.Zoom);
+				}
 				break;
 			default: 
 			break;

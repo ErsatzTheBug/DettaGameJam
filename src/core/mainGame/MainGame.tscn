@@ -103,6 +103,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Player Controller" parent="World/EntityRoot/PlayerRoot" unique_id=765215871 node_paths=PackedStringArray("world") instance=ExtResource("1_aps5p")]
+position = Vector2(3200, 3200)
 world = NodePath("../../..")
 
 [node name="FriendlyControlledSpace" type="Node2D" parent="World/EntityRoot/PlayerRoot" unique_id=359613190]

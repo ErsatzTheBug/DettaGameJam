@@ -9,10 +9,12 @@
 [node name="Player Controller" type="Node2D" unique_id=1613218396 node_paths=PackedStringArray("playerCamera", "cooldownTimers")]
 script = ExtResource("1_dtjy8")
 playerCamera = NodePath("Camera2D")
+speed = 1000.0
 abilities = Array[Object]([ExtResource("2_n2c1k"), ExtResource("3_4446n"), ExtResource("4_j1a3j"), ExtResource("5_ogeen")])
 cooldownTimers = [NodePath("TSparkle"), NodePath("TCommand"), NodePath("TShield"), NodePath("TSpawn")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092472912]
+zoom = Vector2(0.155, 0.155)
 
 [node name="TSparkle" type="Timer" parent="." unique_id=1929420566]
 one_shot = true
